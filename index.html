@@ -46,17 +46,39 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>
-/* SPEED: start loading the store data (categories, products, photos, variants) immediately, in parallel with the scripts.
-   app.js picks the result up (window.__ahmaPre). If it fails or a customer/admin is signed in, app.js loads the data the normal way. */
+/* SPEED: start loading what this page needs from the database immediately, in parallel with the scripts: the categories, plus the
+   first products of this page (home: newest + deals, product page: that product, category page: its first 24 products).
+   app.js picks the results up (window.__ahmaPre). If anything fails, or a customer/admin is signed in, app.js loads the data the normal way. */
 (function(){try{
  if(!window.fetch)return;
  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>0)return;}
  var U='https://wfdedrzkqtndnqulvpos.supabase.co/rest/v1/',K='sb_publishable_zbw6qV6FQARxUcuWi9vtrw_brjtRecp',H={apikey:K,Authorization:'Bearer '+K,Accept:'application/json'};
- var g=function(t,o){return fetch(U+t+'?select=*&order='+o,{headers:H}).then(function(r){return r.json().then(function(d){return r.ok?{data:d,error:null}:{data:null,error:d||{message:'error'}}})})};
- window.__ahmaPre=Promise.all([g('categories','id.asc'),g('products','id.asc'),g('product_images','sort_order.asc'),g('product_variants','sort_order.asc,id.asc')]).catch(function(){return null});
+ var get=function(q,h){return fetch(U+q,{headers:h||H}).then(function(r){return r.json().then(function(d){return r.ok?{data:d,error:null,res:r}:{data:null,error:d||{message:'error'}}})})};
+ var bad=function(){return null},sp=new URLSearchParams(location.search),path=location.pathname.replace(/\/+$/,'');
+ var kind=/\/product(\.html)?$/.test(path)?'p':/\/category(\.html)?$/.test(path)?'c':(/(^|\/)(index(\.html)?)?$/.test(path)&&!sp.get('q')&&!sp.get('cat'))?'h':'';
+ var more=function(rows){ /* photos + variants of the given products */
+  var ids=rows.map(function(p){return p.id}).join(',');
+  return Promise.all([get('product_images?select=*&product_id=in.('+ids+')&order=sort_order.asc'),get('product_variants?select=*&product_id=in.('+ids+')&order=sort_order.asc,id.asc')]).then(function(b){return b[0].error?null:{imgs:b[0].data,vars:b[1].error?[]:b[1].data}})};
+ var cats=get('categories?select=*&order=id.asc').catch(bad),pre={cats:cats,feed:null,prod:null,cat:null};
+ if(kind==='h')pre.feed=Promise.all([get('products?select=*&stock=gt.0&order=id.desc&limit=16'),get('products?select=*&compare_at_price=not.is.null&stock=gt.0&order=id.desc&limit=18')]).then(function(a){
+  if(a[0].error||a[1].error)return null;var seen={},rows=[];a[0].data.concat(a[1].data).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;rows.push(p)}});
+  if(!rows.length)return {f:[],d:[],imgs:[],vars:[]};
+  return more(rows).then(function(m){return m&&{f:a[0].data,d:a[1].data,imgs:m.imgs,vars:m.vars}})}).catch(bad);
+ var id=parseInt(sp.get('id'),10);
+ if(kind==='p'&&id>0)pre.prod=Promise.all([get('products?select=*&id=eq.'+id+'&limit=1'),get('product_images?select=*&product_id=eq.'+id+'&order=sort_order.asc'),get('product_variants?select=*&product_id=eq.'+id+'&order=sort_order.asc,id.asc')]).then(function(a){
+  if(a[0].error||a[1].error||!a[0].data.length)return null;return {row:a[0].data[0],imgs:a[1].data,vars:a[2].error?[]:a[2].data}}).catch(bad);
+ if(kind==='c'&&id>0&&!(parseInt(sp.get('page'),10)>1)&&!sp.get('sort'))pre.cat=cats.then(function(c){
+  if(!c||c.error)return null;var ids=[id],n=0;
+  while(n<ids.length){c.data.forEach(function(x){if(x.parent_id!=null&&Number(x.parent_id)===ids[n]&&ids.indexOf(Number(x.id))<0)ids.push(Number(x.id))});n++}
+  var h={apikey:K,Authorization:'Bearer '+K,Accept:'application/json',Prefer:'count=exact'};
+  return get('products?select=*&category_id=in.('+ids.join(',')+')&order=id.asc&limit=24',h).then(function(r){
+   var m=r.error?null:/\/(\d+)$/.exec(r.res.headers.get('content-range')||'');if(!m)return null;
+   if(!r.data.length)return {id:id,rows:[],total:0,imgs:[],vars:[]};
+   return more(r.data).then(function(x){return x&&{id:id,rows:r.data,total:Number(m[1]),imgs:x.imgs,vars:x.vars}})})}).catch(bad);
+ window.__ahmaPre=pre;
 }catch(e){}})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261128g">
+<link rel="stylesheet" href="style.css?v=20261129a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -146,7 +168,7 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
  ]
 }
 </script>
-<script src="theme.js?v=20261128g" defer></script>
+<script src="theme.js?v=20261129a" defer></script>
 </head>
 <body data-page="home">
 
@@ -603,9 +625,9 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="app.js?v=20261128g"></script>
-<script defer src="reviews.js?v=20261128g"></script>
-<script defer src="a11y.js?v=20261128g"></script>
+<script defer src="app.js?v=20261129a"></script>
+<script defer src="reviews.js?v=20261129a"></script>
+<script defer src="a11y.js?v=20261129a"></script>
 
 <!-- WhatsApp Button -->
 <a class="wa-float" id="waFloat" href="https://wa.me/923296063123?text=Hello%20AhmaMart%20Team%21%20%F0%9F%91%8B%0A%0AI%20have%20a%20question%20about%20ordering%20from%20your%20store.%20Here%20are%20my%20details%3A%0A%0A%F0%9F%91%A4%20Name%3A%20%0A%F0%9F%93%9E%20Phone%20number%3A%20%0A%F0%9F%93%8D%20City%3A%20%0A%F0%9F%9B%8D%EF%B8%8F%20Product%20name%20or%20link%3A%20%0A%F0%9F%94%A2%20Quantity%3A%20%0A%0APlease%20let%20me%20know%3A%0A1%29%20Is%20the%20product%20in%20stock%3F%0A2%29%20The%20price%20and%20delivery%20charges%0A3%29%20The%20delivery%20time%20to%20my%20city%0A4%29%20Payment%20options%20%28JazzCash%20%2F%20EasyPaisa%20%2F%20SadaPay%20%2F%20Cash%20on%20Delivery%29%0A%0AMy%20other%20question%3A%20%0A%0AI%20look%20forward%20to%20your%20reply.%20Thank%20you%21%20%F0%9F%99%8F" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
