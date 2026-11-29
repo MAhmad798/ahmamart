@@ -6,7 +6,7 @@ The website now supports three payment methods. At the "Payment" step of checkou
 |---|---|---|
 | 📲 Advance (JazzCash / EasyPaisa / SadaPay) | always | already working |
 | 💵 Cash on Delivery | only on small orders (up to **Rs. 3,000** by default) | Step 1 below |
-| 💳 Online (PayFast: card + JazzCash + EasyPaisa) | when the gateway is turned on | Step 2 below — **needs a merchant account** |
+| 💳 Online (Safepay or PayFast: card + JazzCash + EasyPaisa) | when the gateway is switched on in Admin → Payments | **GATEWAY-SETUP.md** (Safepay, recommended) or Step 2 below (PayFast) — **needs a merchant account** |
 
 ## Step 1 — COD (5 minutes)
 
@@ -38,7 +38,7 @@ In Admin → Orders, below each order's total you will see 💵 COD / 📲 Advan
    supabase functions deploy payfast-create --no-verify-jwt
    supabase functions deploy payfast-webhook --no-verify-jwt
    ```
-4. Set `PAYMENT.gateway.enabled = true` in `app.js`.
+4. Run `supabase-gateway.sql`, then choose **PayFast** in Admin → Payments → Save. (The switch is stored in the database; `PAYMENT.gateway.enabled` in `app.js` is overridden by it.)
 5. Place a test order on the sandbox. Check that the order becomes `payment_status = paid`.
    Make the **webhook's `validation_hash` formula** (`payfast-webhook/index.ts`) match PayFast's guide. If it does not match, the function will not mark anything as "paid" (this is safe), and you can confirm payments manually from the admin.
 6. Before going live, set `PAYFAST_BASE` and the credentials to the live ones.

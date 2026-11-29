@@ -1,4 +1,12 @@
-# Netlify / Cloudflare Pages: browser caching (CSS/JS carry ?v=... so bump the number when you change them)
+# Netlify / Cloudflare Pages: security headers + browser caching (CSS/JS carry ?v=... so bump the number when you change them)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://wfdedrzkqtndnqulvpos.supabase.co wss://wfdedrzkqtndnqulvpos.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.apps.net.pk; manifest-src 'self'; worker-src 'self'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
 /*.css
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /*.js

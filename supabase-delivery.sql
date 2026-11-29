@@ -286,6 +286,8 @@ as $$
            'shipping_fee', coalesce(o.shipping_fee, 0),
            'grand_total',  coalesce(o.grand_total, o.subtotal),
            'shipping_tbc', coalesce(o.shipping_tbc, false),
+           'courier',      to_jsonb(o)->'courier',          -- only present once supabase-customer-notify.sql is installed
+           'tracking_no',  to_jsonb(o)->'tracking_no',
            'address',      o.address,
            'city',         o.city,
            'created_at',   o.created_at,
