@@ -24,3 +24,7 @@ COD orders were showing as paid ("PREPAID" on labels, "Paid in advance" on invoi
    `supabase functions deploy notify-customer notify-order --no-verify-jwt`
 
 Editable sources are in `_source/`; minify with `esbuild _source/app.js --minify --charset=ascii --outfile=app.js` (same for `print-admin.js` and `invoice.js`).
+
+## Repair: "invalid input syntax for type json" when placing an order
+If orders fail with this message, run `supabase-fix-place-order-v2.sql` in the Supabase SQL Editor. `place_order_v2` now passes its values to `place_order()` by name
+(also fixed in `supabase-payment-methods.sql` and `supabase-variants.sql`, so re-running those files is safe).

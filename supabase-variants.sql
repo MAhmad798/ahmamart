@@ -223,7 +223,7 @@ begin
        into vtxt;
   else
     if m = 'cod' then addr := '[COD - cash on delivery] ' || p_address; end if;
-    execute format('select (public.place_order(%L, %L, %L, %L, %L, %L))::text',
+    execute format('select (public.place_order(p_name => %L, p_phone => %L, p_email => %L, p_address => %L, p_city => %L, p_items => %L))::text',
                    p_name, p_phone, p_email, addr, p_city, agg::text)
        into vtxt;
   end if;

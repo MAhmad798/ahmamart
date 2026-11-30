@@ -1,5 +1,5 @@
 -- AhmaMart: Cash on Delivery + online payment support
--- Supabase Dashboard -> SQL Editor -> New query -> paste all of this -> Run (only once).
+-- Supabase Dashboard -> SQL Editor -> New query -> paste all of this -> Run (safe to run again).
 -- No changes are made to existing orders/products. The old place_order() stays as it is;
 -- the new place_order_v2() calls it and saves the payment method in the orders table.
 
@@ -36,7 +36,8 @@ begin
 
   -- the old function creates the order, reduces stock and returns code/items/subtotal.
   -- (dynamic SQL: this way it works whether place_order's p_items is json or jsonb)
-  execute format('select (public.place_order(%L, %L, %L, %L, %L, %L))::text',
+  -- (arguments are passed BY NAME, so it works whatever order your place_order() declares them in)
+  execute format('select (public.place_order(p_name => %L, p_phone => %L, p_email => %L, p_address => %L, p_city => %L, p_items => %L))::text',
                  p_name, p_phone, p_email, p_address, p_city, p_items::text)
      into vtxt;
   v := vtxt::jsonb;
