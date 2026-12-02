@@ -36,9 +36,14 @@ f_anon as (
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.prosecdef and has_function_privilege('anon', p.oid, 'execute')
 ),
-adm as (
+adm as (   -- with 2-step verification switched on, your email lives in is_admin_pw() (is_admin() is the wrapper that adds the code check)
   select case when to_regprocedure('public.is_admin()') is null then null
-              else left(regexp_replace(pg_get_functiondef('public.is_admin()'::regprocedure), '\s+', ' ', 'g'), 400) end as def
+              else left(regexp_replace(pg_get_functiondef(coalesce(to_regprocedure('public.is_admin_pw()'), 'public.is_admin()'::regprocedure)), '\s+', ' ', 'g'), 400) end as def
+),
+mfa as (
+  select to_regprocedure('public.is_admin()') is not null as has_admin,
+         coalesce(position('is_admin_pw' in pg_get_functiondef(to_regprocedure('public.is_admin()'))) > 0, false) as enforced,
+         (select count(*) from auth.mfa_factors where status = 'verified') as n_apps
 ),
 b_public as (
   select string_agg(b.name, ', ' order by b.name) as names, count(*) as n from storage.buckets b where b.public
@@ -101,4 +106,12 @@ select 9, 'Storage: files a visitor can upload / change',
        case when n = 0 then 'OK' else 'REVIEW' end,
        case when n = 0 then 'None.' else 'Rules: ' || names || '. Uploading payment screenshots is expected; update / delete by visitors is not.' end
   from b_anon_write
+union all
+select 10, 'Admin 2-step verification (authenticator app)',
+       case when not has_admin then 'PROBLEM' when not enforced then 'PROBLEM' when n_apps = 0 then 'REVIEW' else 'OK' end,
+       case when not has_admin then 'is_admin() does not exist. Run supabase-create-admin.sql, then supabase-admin-mfa.sql.'
+            when not enforced then 'The database does not ask for the 2-step code yet. Run supabase-admin-mfa.sql once (see SECURITY-SETUP.md).'
+            when n_apps = 0 then 'The database lock is ON, but nobody has linked an authenticator app yet. Open your site at /#admin, sign in and scan the QR code.'
+            else 'ON: admin data needs password + authenticator code. Linked authenticator apps: ' || n_apps || '.' end
+  from mfa
 order by ord;
