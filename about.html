@@ -59,8 +59,8 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
  var more=function(rows){ /* photos + variants of the given products */
   var ids=rows.map(function(p){return p.id}).join(',');
   return Promise.all([get('product_images?select=*&product_id=in.('+ids+')&order=sort_order.asc'),get('product_variants?select=*&product_id=in.('+ids+')&order=sort_order.asc,id.asc')]).then(function(b){return b[0].error?null:{imgs:b[0].data,vars:b[1].error?[]:b[1].data}})};
- var cats=get('categories?select=*&order=id.asc').catch(bad),pre={cats:cats,feed:null,prod:null,cat:null};
- if(kind==='h')pre.feed=Promise.all([get('products?select=*&stock=gt.0&order=id.desc&limit=16'),get('products?select=*&compare_at_price=not.is.null&stock=gt.0&order=id.desc&limit=18')]).then(function(a){
+ var cats=get('categories?select=*&store_id=eq.1&order=id.asc').catch(bad),pre={cats:cats,feed:null,prod:null,cat:null};
+ if(kind==='h')pre.feed=Promise.all([get('products?select=*&stock=gt.0&store_id=eq.1&order=id.desc&limit=16'),get('products?select=*&compare_at_price=not.is.null&stock=gt.0&store_id=eq.1&order=id.desc&limit=18')]).then(function(a){
   if(a[0].error||a[1].error)return null;var seen={},rows=[];a[0].data.concat(a[1].data).forEach(function(p){if(!seen[p.id]){seen[p.id]=1;rows.push(p)}});
   if(!rows.length)return {f:[],d:[],imgs:[],vars:[]};
   return more(rows).then(function(m){return m&&{f:a[0].data,d:a[1].data,imgs:m.imgs,vars:m.vars}})}).catch(bad);
@@ -78,7 +78,7 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
  window.__ahmaPre=pre;
 }catch(e){}})();
 </script>
-<link rel="stylesheet" href="style.css?v=20261130a">
+<link rel="stylesheet" href="style.css?v=20261204a">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -246,6 +246,7 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
       <a href="about.html">About Us</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact Us</a>
+      <a href="sell.html">Sell on AhmaMart</a>
     </div>
     <div class="foot-col">
       <h4>Policies</h4>
@@ -605,8 +606,8 @@ addEventListener('load',function(){setTimeout(go,1500)});})();
   </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="app.js?v=20261202a"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script defer src="app.js?v=20261203a"></script>
 <script defer src="reviews.js?v=20261130a"></script>
 <script defer src="a11y.js?v=20261130a"></script>
 

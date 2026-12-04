@@ -3,7 +3,7 @@
      and refreshed quietly in the background (stale-while-revalidate), so updates still arrive on the next visit.
    - Pages (HTML), the database, payments and everything else always go straight to the network, so nobody sees an old page.
    - On activation it removes caches from older versions of this file. */
-const CACHE = 'ahma-static-v2';
+const CACHE = 'ahma-static-v3';
 const STATIC = /\.(?:css|js|png|webp|jpe?g|svg|ico|woff2?)$/i;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => {
@@ -21,6 +21,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req);
+    if (hit && /[?&]v=/.test(url.search)) return hit;   /* versioned file (?v=...): its address changes when it changes, so no re-download is needed */
     const refresh = fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); return res; });
     if (hit) { event.waitUntil(refresh.catch(() => {})); return hit; }
     return refresh;

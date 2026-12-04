@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-PK">
+<head>
+<meta charset="UTF-8">
+<script>/* theme: applied before first paint */(function(){try{var t=localStorage.getItem("ahma_theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell on AhmaMart | Open your own store</title>
+<meta name="description" content="Open your own brand store on AhmaMart Pakistan. Apply, get approved, add your products and sell with your own login, payment accounts and delivery.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="canonical" href="https://ahmamart.com/sell.html">
+<link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
+<style>
+:root{--ink:#14141a;--soft:#6b6b78;--line:#e6e6ee;--bg:#f4f4f8;--card:#fff;--ae:#ff4747;--ae2:#ff6a00;--ok:#14a05f;--err:#d93025}
+:root[data-theme=dark]{--ink:#f3f3f6;--soft:#a3a3b0;--line:#2a2a33;--bg:#0b0b10;--card:#15151b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--ae)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:16px}
+.top a.brand{display:inline-flex}.top img{height:34px;width:auto}[data-theme=dark] .top img{filter:invert(1)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 48px}
+.hero{padding:10px 0 18px}.hero h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:0 0 8px}
+.hero p{color:var(--soft);margin:0;max-width:60ch}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.pt b{display:block;margin-bottom:2px}.pt span{font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input,textarea{width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--ae);outline-offset:1px}
+small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-block;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--ae),var(--ae2));cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}.btn.alt{background:var(--ink);color:var(--bg)}
+.msg{margin-top:12px;font-size:14px;border-radius:10px;padding:10px 12px}.msg.err{background:#fee2e2;color:#7f1d1d}.msg.ok{background:#dcfce7;color:#14532d}.msg.info{background:#e0f2fe;color:#0c4a6e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.step{display:flex;gap:10px;margin:10px 0}.step i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.step div{font-size:14px}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="index.html" aria-label="AhmaMart home"><img src="logo-wordmark.webp" alt="AhmaMart" width="62" height="35"></a><a href="index.html">← Back to the shop</a></div>
+<main class="wrap">
+  <section class="hero">
+    <h1>Open your own store on AhmaMart</h1>
+    <p>Launch your brand under AhmaMart: your own store page, your own products, your own orders, your own login. You sell and deliver on your own — AhmaMart approves every store first.</p>
+  </section>
+  <div class="pts">
+    <div class="pt"><b>🏪 Your brand</b><span>Your name, logo and a store page of your own.</span></div>
+    <div class="pt"><b>📦 Your products &amp; orders</b><span>Add products, manage orders and see your sales.</span></div>
+    <div class="pt"><b>💳 Your payments</b><span>Customers pay your Easypaisa / bank, or cash on delivery.</span></div>
+    <div class="pt"><b>🔐 Your own login</b><span>Password + 2-step code from your own phone.</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabApply" aria-selected="true" aria-controls="paneApply">1 · Apply</button>
+    <button type="button" role="tab" id="tabClaim" aria-selected="false" aria-controls="paneClaim">2 · I was approved — claim my store</button>
+  </div>
+
+  <section class="card" id="paneApply" role="tabpanel" aria-labelledby="tabApply">
+    <form id="applyForm" novalidate>
+      <div class="row">
+        <label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label>
+        <label>Phone / WhatsApp<input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="03XX XXXXXXX" required></label>
+      </div>
+      <div class="row">
+        <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required><small>You will log in with this email.</small></label>
+        <label>City<input name="city" type="text" maxlength="60" autocomplete="address-level2"></label>
+      </div>
+      <div class="row">
+        <label>Brand / store name<input name="brand" id="brand" type="text" maxlength="60" required></label>
+        <label>Store address<input name="slug" id="slug" type="text" maxlength="40" autocomplete="off" required><small id="slugHint">ahmamart.com/store.html?s=…</small></label>
+      </div>
+      <label>About your products<textarea name="about" rows="4" maxlength="1000" placeholder="What will you sell? Where do you ship from?"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="applyBtn">Send application</button>
+      <div id="applyMsg" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card" id="paneClaim" role="tabpanel" aria-labelledby="tabClaim" hidden>
+    <div class="step"><i>1</i><div>When AhmaMart approves your application you receive a <b>one-time code</b> (WhatsApp or email).</div></div>
+    <div class="step"><i>2</i><div>Create your login below with the <b>same email</b> you applied with, confirm the email link we send, then come back to this page.</div></div>
+    <div class="step"><i>3</i><div>Enter the code. Then open <b>/#admin</b> and log in: the first time you link <b>your own</b> authenticator app by scanning your own QR code.</div></div>
+    <form id="claimForm" novalidate style="margin-top:14px">
+      <div class="row">
+        <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" required><small>At least 8 characters.</small></label>
+      </div>
+      <div id="signedBox" class="msg info" hidden></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+        <button class="btn alt" type="button" id="signInBtn">Log in</button>
+        <button class="btn alt" type="button" id="signUpBtn">Create my login</button>
+      </div>
+      <label style="margin-top:12px">One-time code<input name="code" id="code" type="text" maxlength="20" autocomplete="off" style="text-transform:uppercase;letter-spacing:.12em"></label>
+      <button class="btn" type="submit" id="claimBtn">Claim my store</button>
+      <div id="claimMsg" role="status"></div>
+    </form>
+  </section>
+</main>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script defer src="sell.js?v=20261203a"></script>
+</body>
+</html>
