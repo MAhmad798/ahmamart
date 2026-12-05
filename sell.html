@@ -2,17 +2,19 @@
 <html lang="en-PK">
 <head>
 <meta charset="UTF-8">
-<script>/* theme: applied before first paint */(function(){try{var t=localStorage.getItem("ahma_theme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sell on AhmaMart | Open your own store</title>
 <meta name="description" content="Open your own brand store on AhmaMart Pakistan. Apply, get approved, add your products and sell with your own login, payment accounts and delivery.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ff4747">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="canonical" href="https://ahmamart.com/sell.html">
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
+<script src="config.js?v=20261205a"></script>
+<script defer src="core.js?v=20261205a"></script>
+<script defer src="theme.js?v=20261205a"></script>
 <style>
 :root{--ink:#14141a;--soft:#6b6b78;--line:#e6e6ee;--bg:#f4f4f8;--card:#fff;--ae:#ff4747;--ae2:#ff6a00;--ok:#14a05f;--err:#d93025}
 :root[data-theme=dark]{--ink:#f3f3f6;--soft:#a3a3b0;--line:#2a2a33;--bg:#0b0b10;--card:#15151b}
@@ -27,7 +29,7 @@ a{color:var(--ae)}
 .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
 .pt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.pt b{display:block;margin-bottom:2px}.pt span{font-size:13px;color:var(--soft)}
 .tabs{display:flex;gap:8px;margin:6px 0 12px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
@@ -41,10 +43,88 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .step{display:flex;gap:10px;margin:10px 0}.step i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
 .step div{font-size:14px}
+
+.sell-nav{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:600}
+.sell-nav a{color:var(--soft);text-decoration:none}
+.sell-nav a:hover{color:var(--ae)}
+.sell-top-acts{display:flex;align-items:center;gap:10px}
+.sell-burger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sell-burger svg{width:20px;height:20px}
+.sell-theme{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.mob-nav-ov{position:fixed;inset:0;z-index:998;background:rgba(10,10,14,.58);opacity:0;pointer-events:none;transition:opacity .22s ease;backdrop-filter:blur(2px)}
+.mob-nav-ov.open{opacity:1;pointer-events:auto}
+.mob-nav-ov[hidden]{display:none}
+.mob-drawer{position:fixed;top:0;left:0;bottom:0;z-index:999;width:min(320px,86vw);background:var(--card);color:var(--ink);border-right:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3);transform:translateX(-100%);transition:transform .24s ease;display:flex;flex-direction:column;overflow-y:auto}
+.mob-drawer.open{transform:translateX(0)}
+.mob-drawer[hidden]{display:none}
+.mob-d-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.mob-d-head img{height:30px;width:auto}[data-theme=dark] .mob-d-head img{filter:invert(1)}
+.mob-d-close{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;display:grid;place-items:center;cursor:pointer}
+.mob-d-body{padding:16px;display:flex;flex-direction:column;gap:18px}
+.mob-sec-title{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mob-nav-list{display:flex;flex-direction:column;gap:4px}
+.mob-nav-item{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
+.mob-nav-item:hover{background:rgba(255,71,71,.1);color:var(--ae)}
+@media(max-width:720px){.sell-nav{display:none}.sell-burger{display:inline-flex}}
 </style>
 </head>
 <body>
-<div class="top"><a class="brand" href="index.html" aria-label="AhmaMart home"><img src="logo-wordmark.webp" alt="AhmaMart" width="62" height="35"></a><a href="index.html">← Back to the shop</a></div>
+<header class="top">
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="sell-burger" id="mobNavBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNavDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a class="brand" href="index.html" aria-label="AhmaMart home"><img src="logo-wordmark.webp" alt="AhmaMart" width="62" height="35"></a>
+  </div>
+  <nav class="sell-nav" aria-label="Primary navigation">
+    <a href="index.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html">Sign in</a>
+  </nav>
+  <div class="sell-top-acts">
+    <button class="sell-theme" id="themeBtn" data-theme-toggle type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="ti" aria-hidden="true">🌙</span></button>
+    <a href="index.html" style="font-size:13.5px;font-weight:700;text-decoration:none">← Shop</a>
+  </div>
+</header>
+<div class="mob-nav-ov" id="mobNavOverlay" hidden></div>
+<aside class="mob-drawer" id="mobNavDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+  <div class="mob-d-head">
+    <a class="brand" href="index.html" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="84" height="48"></a>
+    <button type="button" class="mob-d-close" id="mobNavClose" aria-label="Close navigation menu">&times;</button>
+  </div>
+  <div class="mob-d-body">
+    <div>
+      <p class="mob-sec-title">Shop &amp; Browse</p>
+      <div class="mob-nav-list">
+        <a class="mob-nav-item" href="index.html"><span>🏠 Home</span><span>›</span></a>
+        <a class="mob-nav-item" href="index.html#clearanceProducts"><span>⚡ Super Deals</span><span>›</span></a>
+        <a class="mob-nav-item" href="index.html#featuredProducts"><span>✨ Just for You</span><span>›</span></a>
+        <a class="mob-nav-item" href="index.html#allProducts"><span>🛍️ All Products</span><span>›</span></a>
+        <a class="mob-nav-item" href="sell.html"><span>🏪 Sell on AhmaMart</span><span>›</span></a>
+      </div>
+    </div>
+    <div>
+      <p class="mob-sec-title">Orders &amp; Account</p>
+      <div class="mob-nav-list">
+        
+        <a class="mob-nav-item" href="returns.html"><span>↩️ Return Request</span><span>›</span></a>
+        <a class="mob-nav-item" href="login.html"><span>👤 Sign in / Account</span><span>›</span></a>
+      </div>
+    </div>
+    <div>
+      <p class="mob-sec-title">Support &amp; Policies</p>
+      <div class="mob-nav-list">
+        <a class="mob-nav-item" href="about.html"><span>ℹ️ About Us</span><span>›</span></a>
+        <a class="mob-nav-item" href="faq.html"><span>❓ FAQ</span><span>›</span></a>
+        <a class="mob-nav-item" href="contact.html"><span>💬 Contact Us</span><span>›</span></a>
+        <a class="mob-nav-item" href="shipping-policy.html"><span>🚚 Shipping Policy</span><span>›</span></a>
+        <a class="mob-nav-item" href="refund-policy.html"><span>📄 Return &amp; Refund Policy</span><span>›</span></a>
+        <a class="mob-nav-item" href="privacy-policy.html"><span>🔒 Privacy Policy</span><span>›</span></a>
+        <a class="mob-nav-item" href="terms.html"><span>⚖️ Terms of Service</span><span>›</span></a>
+      </div>
+    </div>
+  </div>
+</aside>
 <main class="wrap">
   <section class="hero">
     <h1>Open your own store on AhmaMart</h1>
@@ -86,7 +166,7 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
   <section class="card" id="paneClaim" role="tabpanel" aria-labelledby="tabClaim" hidden>
     <div class="step"><i>1</i><div>When AhmaMart approves your application you receive a <b>one-time code</b> (WhatsApp or email).</div></div>
     <div class="step"><i>2</i><div>Create your login below with the <b>same email</b> you applied with, confirm the email link we send, then come back to this page.</div></div>
-    <div class="step"><i>3</i><div>Enter the code. Then open <b>/#admin</b> and log in: the first time you link <b>your own</b> authenticator app by scanning your own QR code.</div></div>
+    <div class="step"><i>3</i><div>Enter the code. Then open <a href="admin.html"><b>admin.html</b></a> and log in: the first time you link <b>your own</b> authenticator app by scanning your own QR code.</div></div>
     <form id="claimForm" novalidate style="margin-top:14px">
       <div class="row">
         <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
@@ -104,6 +184,6 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
   </section>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script defer src="sell.js?v=20261203a"></script>
+<script defer src="sell.js?v=20261205a"></script>
 </body>
 </html>

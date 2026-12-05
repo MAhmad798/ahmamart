@@ -1,7 +1,4 @@
-/* AhmaMart — Light / Dark theme switch.
-   - The very first paint is already correct because of the tiny script in every page's <head> (no white flash).
-   - The header button (any element with data-theme-toggle) switches the theme and the choice is remembered on this device.
-   - Until the customer picks one, the site follows the phone / computer setting (light or dark). */
+/* AhmaMart — Light / Dark theme switch with dynamic theme-color meta */
 (function () {
   var KEY = 'ahma_theme', root = document.documentElement;
   function saved() { try { var v = localStorage.getItem(KEY); return v === 'dark' || v === 'light' ? v : null; } catch (e) { return null; } }
@@ -17,7 +14,7 @@
       if (ic) ic.textContent = dark ? '☀️' : '🌙';
     }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', dark ? '#000000' : '#000000');
+    if (m) m.setAttribute('content', dark ? '#0f0f11' : '#ff4747');
   }
   function apply(t, persist) {
     if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');

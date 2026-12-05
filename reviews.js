@@ -21,8 +21,9 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtDate(s) { try { return new Date(s).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
   function one(n) { return (Math.round(Number(n) * 10) / 10).toFixed(1); }
-  function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  function lsGet(k) { try { return window.AHMA ? (AHMA.lsGet(k, '') || '') : (localStorage.getItem(k) || ''); } catch (e) { return ''; } }
+  function lsSet(k, v) { try { if (window.AHMA) AHMA.lsSet(k, v); else localStorage.setItem(k, v); } catch (e) { } }
+  function notifyErr(m) { if (window.AHMA) AHMA.toast(m, 'err'); else console.error(m); }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
   /* partial stars: a grey row of 5 stars with a gold overlay width */
@@ -337,17 +338,18 @@
   function setStatus(id, status) {
     var c = db(); if (!c) return;
     Promise.resolve(c.from('product_reviews').update({ status: status }).eq('id', id).select('id')).then(function (r) {
-      if (r.error || !r.data || !r.data.length) { alert('Could not update this review. Make sure you are logged in as admin and supabase-reviews.sql has been run.'); return; }
+      if (r.error || !r.data || !r.data.length) { notifyErr('Could not update this review. Make sure you are logged in as admin and supabase-reviews.sql has been run.'); return; }
       adm.rows.forEach(function (x) { if (x.id === id) x.status = status; });
       rowsCache = {}; sumPromise = null;
       renderAdmin();
     });
   }
-  function removeReview(id) {
-    if (!confirm('Delete this review permanently?')) return;
+  async function removeReview(id) {
+    var ok = window.AHMA ? await AHMA.confirm('Delete this review permanently?', { title: 'Delete review', okText: 'Delete', danger: true }) : false;
+    if (!ok) return;
     var c = db(); if (!c) return;
     Promise.resolve(c.from('product_reviews').delete().eq('id', id).select('id')).then(function (r) {
-      if (r.error || !r.data || !r.data.length) { alert('Could not delete this review. Make sure you are logged in as admin.'); return; }
+      if (r.error || !r.data || !r.data.length) { notifyErr('Could not delete this review. Make sure you are logged in as admin.'); return; }
       adm.rows = adm.rows.filter(function (x) { return x.id !== id; });
       rowsCache = {}; sumPromise = null;
       renderAdmin();
@@ -355,7 +357,7 @@
   }
 
   /* ---------- start ---------- */
-  function run() { decorateCards(); if (PAGE === 'product') enhanceProductPage(); }
+  function run() { decorateCards(); if ((typeof PAGE !== 'undefined' ? PAGE : (document.body && document.body.getAttribute('data-page')) || '') === 'product') enhanceProductPage(); }
 
   function init() {
     setupAdmin();

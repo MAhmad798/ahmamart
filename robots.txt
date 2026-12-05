@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
 Disallow: /login.html
+Disallow: /invoice.html
+Disallow: /returns.html
 Disallow: /_source/
 Disallow: /supabase/
 Disallow: /api/

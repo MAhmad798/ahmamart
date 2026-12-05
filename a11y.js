@@ -1,30 +1,18 @@
-/* AhmaMart accessibility layer (keyboard + screen reader support)
-   - "Skip to main content" link
-   - Popups (cart drawer, checkout, track order, product detail ... every .modal-overlay) get role="dialog", aria-modal,
-     a name (aria-labelledby), a Close label on the x buttons
-   - Focus moves into a popup when it opens, stays inside it (Tab / Shift+Tab), Esc closes it, and focus goes back to the
-     button that opened it
-   - Closed cart drawer is removed from the tab order (it only slides off-screen, so it was still tabbable before)
-   - Message areas (checkout / payment / track / newsletter ...) are announced by screen readers (aria-live)
-   - Product cards are reachable and usable with the keyboard (Tab, Enter, Space)
-   - Cart count changes are announced ("Cart: 2 items")
-   This file does not change how the store works; it only adds attributes and keyboard handling.
-   It watches the existing "on" class that app.js already uses to open/close popups, so app.js needs no change. */
+/* AhmaMart accessibility layer (keyboard + screen reader support) */
 (function () {
   'use strict';
 
   var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   var uid = 0;
-  var stack = [];          /* open popups, last = top-most: {el: overlay or drawer, dlg: the dialog element, opener: element to refocus} */
-  var wasOpen = new Map(); /* popup element -> was it open at the last check */
+  var stack = [];
+  var wasOpen = new Map();
 
-  function isVisible(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
+  function isVisible(el) { return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length)); }
   function focusables(root) { return Array.prototype.filter.call(root.querySelectorAll(FOCUSABLE), isVisible); }
   function ensureId(el, prefix) { if (!el.id) el.id = prefix + (++uid); return el.id; }
   function isOpen(el) { return el.classList.contains('on'); }
-  function safeFocus(el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { } } }
+  function safeFocus(el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } }
 
-  /* ---------- 1. Skip link ---------- */
   function skipTarget() {
     var pv = document.getElementById('pageView');
     if (pv && isVisible(pv)) return pv;
@@ -33,24 +21,24 @@
   }
   function addSkipLink() {
     if (document.querySelector('.skip-link')) return;
-    var a = document.createElement('a');
-    a.className = 'skip-link';
-    a.href = '#main-content';
-    a.textContent = 'Skip to main content';
-    a.addEventListener('click', function (e) {
-      var t = skipTarget();
-      if (!t) return;
-      e.preventDefault();
-      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
-      t.focus();
-      if (t.scrollIntoView) t.scrollIntoView();
-    });
-    document.body.insertBefore(a, document.body.firstChild);
+    var t = skipTarget();
     var m = document.querySelector('main');
     if (m && !m.id) m.id = 'main-content';
+    var a = document.createElement('a');
+    a.className = 'skip-link';
+    a.href = '#' + ((t && t.id) || (m && m.id) || 'main-content');
+    a.textContent = 'Skip to main content';
+    a.addEventListener('click', function (e) {
+      var target = skipTarget();
+      if (!target) return;
+      e.preventDefault();
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus();
+      if (target.scrollIntoView) target.scrollIntoView();
+    });
+    document.body.insertBefore(a, document.body.firstChild);
   }
 
-  /* ---------- 2. Dialog semantics ---------- */
   function dialogOf(el) { return el.classList.contains('modal-overlay') ? el.querySelector('.modal') : el; }
 
   function setupDialogs() {
@@ -84,14 +72,12 @@
     });
   }
 
-  /* closed drawer is only translated off-screen: hide it from keyboard + screen readers */
   function syncDrawer(drawer) {
     var open = isOpen(drawer);
     if (open) { drawer.removeAttribute('aria-hidden'); drawer.inert = false; drawer.removeAttribute('inert'); }
     else { drawer.setAttribute('aria-hidden', 'true'); drawer.inert = true; drawer.setAttribute('inert', ''); }
   }
 
-  /* ---------- 3. Focus management when popups open / close ---------- */
   function onOpen(el) {
     var dlg = dialogOf(el);
     if (!dlg) return;
@@ -100,7 +86,7 @@
     stack = stack.filter(function (s) { return s.el !== el; });
     stack.push({ el: el, dlg: dlg, opener: opener });
     setTimeout(function () {
-      if (!isOpen(el) || el.contains(document.activeElement) && document.activeElement !== el) return;
+      if (!isOpen(el) || (el.contains(document.activeElement) && document.activeElement !== el)) return;
       var field = Array.prototype.filter.call(dlg.querySelectorAll('input:not([type="hidden"]):not([disabled]),select:not([disabled]),textarea:not([disabled])'), isVisible)[0];
       safeFocus(field || dlg);
     }, 60);
@@ -136,14 +122,13 @@
     els.forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
   }
 
-  /* ---------- 4. Keyboard: Esc closes, Tab stays inside the popup, Enter/Space on product cards ---------- */
   function closeTop() {
     var top = stack[stack.length - 1];
     if (!top) return;
     var el = top.el;
     var btn = el.id === 'cartDrawer' ? document.getElementById('cartCloseBtn') : el.querySelector('.mclose');
     if (btn) btn.click();
-    if (isOpen(el)) el.classList.remove('on');   /* fallback if the close button did nothing */
+    if (isOpen(el)) el.classList.remove('on');
     if (el.id === 'cartDrawer') { var bd = document.getElementById('overlay'); if (bd) bd.classList.remove('on'); }
   }
 
@@ -172,14 +157,12 @@
       return;
     }
 
-    /* product cards are <div>s with a click handler: let Enter / Space open them */
     if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') && e.target && e.target.matches && e.target.matches('.card[data-open]')) {
       e.preventDefault();
       e.target.click();
     }
   }
 
-  /* ---------- 5. Product cards reachable by keyboard ---------- */
   function enhanceCards(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('.card[data-open]'), function (c) {
       if (c.getAttribute('data-a11y')) return;
@@ -191,7 +174,6 @@
     });
   }
 
-  /* ---------- 6. Screen reader announcements ---------- */
   var liveBox = null;
   function announce(msg) {
     if (!liveBox) return;
@@ -235,7 +217,6 @@
     enhanceCards();
     document.addEventListener('keydown', onKeydown);
 
-    /* cards are drawn by app.js after the page loads, so watch for new ones */
     var pending = false;
     new MutationObserver(function () {
       if (pending) return;

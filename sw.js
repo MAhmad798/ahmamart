@@ -1,11 +1,18 @@
-/* AhmaMart service worker (v2)
-   - Makes repeat visits fast: the site's own CSS / JS / images are served from the phone's cache instantly,
-     and refreshed quietly in the background (stale-while-revalidate), so updates still arrive on the next visit.
-   - Pages (HTML), the database, payments and everything else always go straight to the network, so nobody sees an old page.
-   - On activation it removes caches from older versions of this file. */
-const CACHE = 'ahma-static-v3';
+/* AhmaMart service worker (v4) */
+const CACHE = 'ahma-static-v4';
+const SHELL = ['style.css', 'config.js', 'core.js', 'theme.js', 'a11y.js', '404.html'];
 const STATIC = /\.(?:css|js|png|webp|jpe?g|svg|ico|woff2?)$/i;
-self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      await cache.addAll(SHELL);
+    } catch (e) {}
+    await self.skipWaiting();
+  })());
+});
+
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
@@ -13,15 +20,29 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
   })());
 });
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin || !STATIC.test(url.pathname)) return;   /* leave everything else alone */
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        return await fetch(req);
+      } catch (e) {
+        const cache = await caches.open(CACHE);
+        return (await cache.match('404.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+
+  if (!STATIC.test(url.pathname)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req);
-    if (hit && /[?&]v=/.test(url.search)) return hit;   /* versioned file (?v=...): its address changes when it changes, so no re-download is needed */
     const refresh = fetch(req).then(res => { if (res && res.ok) cache.put(req, res.clone()); return res; });
     if (hit) { event.waitUntil(refresh.catch(() => {})); return hit; }
     return refresh;

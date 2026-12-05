@@ -5,28 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found | AhmaMart</title>
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#ff4747">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<script src="config.js?v=20261205a"></script>
+<script defer src="core.js?v=20261205a"></script>
+<script defer src="theme.js?v=20261205a"></script>
 <style>
-:root{color-scheme:light dark;--bg:#f4f4f4;--card:#fff;--ink:#14142b;--soft:#5b5b6b;--red:#ff4f45}
-@media (prefers-color-scheme:dark){:root{--bg:#0b0b0e;--card:#17171b;--ink:#f1f1f3;--soft:#b9b9c4}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.box{max-width:520px;width:100%;background:var(--card);border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 1px 3px #0000001a}
+:root{color-scheme:light dark;--bg:#f4f4f8;--card:#fff;--ink:#14142b;--soft:#5b5b6b;--line:#e4e4ec;--red:#ff4747}
+:root[data-theme="dark"]{--bg:#0b0b0e;--card:#17171b;--ink:#f1f1f3;--soft:#b9b9c4;--line:#2d2d36}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"DM Sans","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hdr404{position:sticky;top:0;z-index:30;background:#0f0f13;color:#fff;border-bottom:1px solid #26262f}
+.hdr404-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hdr404 .brand{display:inline-flex;align-items:center;text-decoration:none}
+.hdr404 .brand img{height:34px;width:auto;background:#fff;border-radius:8px;padding:2px 6px}
+.nav404{display:flex;align-items:center;gap:16px}
+.nav404 a{color:#e4e4e7;font-size:14px;font-weight:600;text-decoration:none}
+.nav404 a:hover{color:#ff5a4f}
+.acts404{display:flex;align-items:center;gap:8px}
+.burger404,.theme404{width:38px;height:38px;border-radius:10px;border:1px solid #33333b;background:#1b1b21;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.burger404{display:none}
+.burger404 svg{width:19px;height:19px}
+.wrap404{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{max-width:520px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px 28px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.06)}
 .code{font-size:64px;font-weight:800;line-height:1;color:var(--red)}
 h1{font-size:1.5rem;margin:12px 0 8px}
 p{color:var(--soft);line-height:1.6;margin:0 0 20px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-a.b{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#ff4f45,#ff6a1a);color:#fff}
+a.b{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#ff4747,#ff6a00);color:#fff}
 a.g{background:none;color:var(--red);border:1.5px solid var(--red)}
+.mob-nav-ov{position:fixed;inset:0;z-index:998;background:rgba(10,10,14,.58);opacity:0;pointer-events:none;transition:opacity .22s ease;backdrop-filter:blur(2px)}
+.mob-nav-ov.open{opacity:1;pointer-events:auto}
+.mob-drawer{position:fixed;top:0;left:0;bottom:0;z-index:999;width:min(320px,86vw);background:var(--card);color:var(--ink);border-right:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35);transform:translateX(-100%);transition:transform .24s ease;display:flex;flex-direction:column;overflow-y:auto}
+.mob-drawer.open{transform:translateX(0)}
+.mob-d-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);background:#0b0b10;color:#fff}
+.mob-d-head img{height:30px;width:auto}
+.mob-d-close{width:38px;height:38px;border-radius:10px;border:1px solid #33333b;background:#1b1b21;color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer}
+.mob-d-body{padding:16px;display:flex;flex-direction:column;gap:18px}
+.mob-sec-title{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.mob-nav-list{display:flex;flex-direction:column;gap:4px}
+.mob-nav-item{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:10px 12px;border-radius:10px;color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
+.mob-nav-item:hover{background:rgba(255,71,71,.1);color:var(--red)}
+@media(max-width:760px){.nav404{display:none}.burger404{display:inline-flex}}
 </style>
 </head>
 <body>
-<main class="box">
-  <div class="code">404</div>
-  <h1>This page could not be found</h1>
-  <p>The link may be old or the product may no longer be available. Head back to the store to keep shopping.</p>
-  <div class="btns"><a class="b" href="/">Go to AhmaMart</a><a class="b g" href="/contact.html">Contact us</a></div>
+<header class="hdr404">
+  <div class="hdr404-in">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="burger404" id="mobNavBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNavDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="brand" href="index.html" aria-label="AhmaMart home"><img src="logo-wordmark.webp" alt="AhmaMart" width="84" height="48"></a>
+    </div>
+    <nav class="nav404" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#clearanceProducts">Deals</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="sell.html">Sell on AhmaMart</a>
+    </nav>
+    <div class="acts404">
+      <button class="theme404" id="themeBtn" data-theme-toggle type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="ti" aria-hidden="true">🌙</span></button>
+    </div>
+  </div>
+</header>
+<div class="mob-nav-ov" id="mobNavOverlay" hidden></div>
+<aside class="mob-drawer" id="mobNavDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
+  <div class="mob-d-head">
+    <a class="brand" href="index.html" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="84" height="48"></a>
+    <button type="button" class="mob-d-close" id="mobNavClose" aria-label="Close navigation menu">&times;</button>
+  </div>
+  <div class="mob-d-body">
+    <div>
+      <p class="mob-sec-title">Shop &amp; Browse</p>
+      <div class="mob-nav-list">
+        <a class="mob-nav-item" href="index.html"><span>🏠 Home</span><span>›</span></a>
+        <a class="mob-nav-item" href="index.html#clearanceProducts"><span>⚡ Super Deals</span><span>›</span></a>
+        <a class="mob-nav-item" href="index.html#featuredProducts"><span>✨ Just for You</span><span>›</span></a>
+        <a class="mob-nav-item" href="index.html#allProducts"><span>🛍️ All Products</span><span>›</span></a>
+        <a class="mob-nav-item" href="sell.html"><span>🏪 Sell on AhmaMart</span><span>›</span></a>
+      </div>
+    </div>
+    <div>
+      <p class="mob-sec-title">Orders &amp; Account</p>
+      <div class="mob-nav-list">
+        
+        <a class="mob-nav-item" href="returns.html"><span>↩️ Return Request</span><span>›</span></a>
+        <a class="mob-nav-item" href="login.html"><span>👤 Sign in / Account</span><span>›</span></a>
+      </div>
+    </div>
+    <div>
+      <p class="mob-sec-title">Support &amp; Policies</p>
+      <div class="mob-nav-list">
+        <a class="mob-nav-item" href="about.html"><span>ℹ️ About Us</span><span>›</span></a>
+        <a class="mob-nav-item" href="faq.html"><span>❓ FAQ</span><span>›</span></a>
+        <a class="mob-nav-item" href="contact.html"><span>💬 Contact Us</span><span>›</span></a>
+        <a class="mob-nav-item" href="shipping-policy.html"><span>🚚 Shipping Policy</span><span>›</span></a>
+        <a class="mob-nav-item" href="refund-policy.html"><span>📄 Return &amp; Refund Policy</span><span>›</span></a>
+        <a class="mob-nav-item" href="privacy-policy.html"><span>🔒 Privacy Policy</span><span>›</span></a>
+        <a class="mob-nav-item" href="terms.html"><span>⚖️ Terms of Service</span><span>›</span></a>
+      </div>
+    </div>
+  </div>
+</aside>
+<main class="wrap404">
+  <div class="box">
+    <div class="code">404</div>
+    <h1>This page could not be found</h1>
+    <p>The link may be old or the product may no longer be available. Head back to the store to keep shopping.</p>
+    <div class="btns"><a class="b" href="index.html">Go to AhmaMart</a><a class="b g" href="contact.html">Contact us</a></div>
+  </div>
 </main>
 </body>
 </html>
