@@ -167,7 +167,7 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
     <div class="step"><i>1</i><div>When AhmaMart approves your application you receive a <b>one-time code</b> (WhatsApp or email).</div></div>
     <div class="step"><i>2</i><div>Create your login below with the <b>same email</b> you applied with, confirm the email link we send, then come back to this page.</div></div>
     <div class="step"><i>3</i><div>Enter the code. Then open <a href="admin.html"><b>admin.html</b></a> and log in: the first time you link <b>your own</b> authenticator app by scanning your own QR code.</div></div>
-    <form id="claimForm" novalidate style="margin-top:14px">
+    <form id="claimForm" method="post" novalidate style="margin-top:14px">
       <div class="row">
         <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
         <label>Password<input name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" required><small>At least 8 characters.</small></label>

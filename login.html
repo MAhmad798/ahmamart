@@ -338,7 +338,7 @@ noscript{display:block;padding:20px;text-align:center}
       <div class="alert" id="alert" role="alert" aria-live="assertive"><svg><use href="#i-alert"/></svg><span id="alertTxt"></span></div>
 
       <!-- Sign in -->
-      <form class="view" id="v-signin" data-view="signin" novalidate hidden>
+      <form class="view" method="post" id="v-signin" data-view="signin" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-mail"/></svg><input type="email" id="si-email" placeholder=" " autocomplete="email" required><span class="lbl">Email address</span></label>
         <label class="fld" style="--i:1"><svg class="ico"><use href="#i-lock"/></svg><input type="password" id="si-pass" placeholder=" " autocomplete="current-password" required><span class="lbl">Password</span>
           <button class="eye" type="button" aria-label="Show password"><svg class="show"><use href="#i-eye"/></svg><svg class="off"><use href="#i-eyeoff"/></svg></button></label>
@@ -347,7 +347,7 @@ noscript{display:block;padding:20px;text-align:center}
       </form>
 
       <!-- Create account -->
-      <form class="view" id="v-signup" data-view="signup" novalidate hidden>
+      <form class="view" method="post" id="v-signup" data-view="signup" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-user"/></svg><input type="text" id="su-name" placeholder=" " autocomplete="name" required><span class="lbl">Full name</span></label>
         <label class="fld" style="--i:1"><svg class="ico"><use href="#i-mail"/></svg><input type="email" id="su-email" placeholder=" " autocomplete="email" required><span class="lbl">Email address</span></label>
         <label class="fld" style="--i:2"><svg class="ico"><use href="#i-phone"/></svg><input type="tel" id="su-phone" placeholder=" " autocomplete="tel" inputmode="tel"><span class="lbl">Phone (03XXXXXXXXX)</span><span class="opt">Optional</span></label>
@@ -367,7 +367,7 @@ noscript{display:block;padding:20px;text-align:center}
       </form>
 
       <!-- New password (after clicking the email link) -->
-      <form class="view" id="v-recovery" data-view="recovery" novalidate hidden>
+      <form class="view" method="post" id="v-recovery" data-view="recovery" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-lock"/></svg><input type="password" id="rc-pass" placeholder=" " autocomplete="new-password" required><span class="lbl">New password</span>
           <button class="eye" type="button" aria-label="Show password"><svg class="show"><use href="#i-eye"/></svg><svg class="off"><use href="#i-eyeoff"/></svg></button></label>
         <p class="hint" style="--i:1">Use at least 8 characters.</p>
