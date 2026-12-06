@@ -1,4 +1,4 @@
-/* AhmaMart shared configuration, pre-paint theme, and deferred analytics */
+/* AhmaMart shared configuration, pre-paint theme, fast-catalog prefetch & idle analytics */
 (function () {
   'use strict';
 
@@ -27,11 +27,10 @@
     else root.removeAttribute('data-theme');
   } catch (e) {}
 
-  var syncThemeMeta = function () {
+  if (document.head) {
     var m = document.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', dark ? '#0f0f11' : '#ff4747');
-  };
-  if (document.head) syncThemeMeta();
+  }
 
   /* 2. Redirect legacy storefront #admin links straight to isolated admin.html */
   var path = '';
@@ -45,57 +44,32 @@
     }
   } catch (e) {}
 
-  /* 3. Early non-blocking REST prefetch matching real Supabase schema & app.js contract */
+  /* 3. Instant same-origin catalog prefetch (edge SWR API -> static catalog-seed.json fallback) */
   try {
-    var noPre = /\/(admin|login|sell|returns|invoice|404)\.html$/i.test(path);
-    if (!noPre && window.fetch && !window.__ahmaPre) {
-      var headers = { apikey: CFG.SUPABASE_KEY, Authorization: 'Bearer ' + CFG.SUPABASE_KEY };
-      var base = CFG.SUPABASE_URL + '/rest/v1/';
-      var getJson = function (q) {
-        return fetch(base + q, { headers: headers })
-          .then(function (r) { return r.ok ? r.json() : null; })
+    var isStorefront = /(?:^|\/)(?:index\.html|category\.html|product\.html)?$/i.test(path);
+    if (isStorefront && window.fetch && !window.__ahmaFast) {
+      var readJson = function (u) {
+        return fetch(u)
+          .then(function (r) { return r && r.ok ? r.json() : null; })
           .catch(function () { return null; });
       };
-      var pre = {
-        cats: getJson('categories?select=*&store_id=eq.1&order=id.asc').then(function (rows) {
-          return Array.isArray(rows) ? { data: rows, error: null } : null;
-        })
-      };
-      var isHome = /(?:^|\/)(?:index\.html)?$/i.test(path);
-      if (isHome) {
-        var fReq = getJson('products?select=*&store_id=eq.1&stock=gt.0&order=id.desc&limit=16');
-        var dReq = getJson('products?select=*&store_id=eq.1&compare_at_price=not.is.null&stock=gt.0&order=id.desc&limit=18');
-        pre.feed = Promise.all([fReq, dReq]).then(function (res) {
-          var f = Array.isArray(res[0]) ? res[0] : null;
-          var d = Array.isArray(res[1]) ? res[1] : null;
-          if (!f && !d) return null;
-          var seen = {}, ids = [];
-          (f || []).concat(d || []).forEach(function (x) {
-            if (x && x.id != null && !seen[x.id]) {
-              seen[x.id] = 1;
-              ids.push(x.id);
-            }
-          });
-          if (!ids.length) return { f: f || [], d: d || [], imgs: [], vars: [] };
-          var inList = ids.map(function (id) { return encodeURIComponent(id); }).join(',');
-          return Promise.all([
-            getJson('product_images?select=*&product_id=in.(' + inList + ')&order=sort_order.asc'),
-            getJson('product_variants?select=*&product_id=in.(' + inList + ')&order=sort_order.asc,id.asc')
-          ]).then(function (sub) {
-            return {
-              f: f || [],
-              d: d || [],
-              imgs: Array.isArray(sub[0]) ? sub[0] : [],
-              vars: Array.isArray(sub[1]) ? sub[1] : []
-            };
-          });
+      window.__ahmaFast = readJson('api/fast-catalog').then(function (d) {
+        if (d && d.ok && Array.isArray(d.categories) && Array.isArray(d.products)) {
+          window.__ahmaFastRatings = d.ratings || null;
+          return d;
+        }
+        return readJson('catalog-seed.json').then(function (s) {
+          if (s && Array.isArray(s.categories) && Array.isArray(s.products)) {
+            window.__ahmaFastRatings = s.ratings || null;
+            return s;
+          }
+          return null;
         });
-      }
-      window.__ahmaPre = pre;
+      });
     }
   } catch (e) {}
 
-  /* 4. Deferred Analytics (only on non-admin storefront pages) */
+  /* 4. Deferred Analytics after load + idle so first-second storefront stays uncontended */
   function loadAnalytics() {
     try {
       if (/\/admin\.html$/i.test(location.pathname || '')) return;
@@ -126,12 +100,10 @@
     } catch (e) {}
   }
 
-  if (document.readyState === 'complete') {
-    setTimeout(loadAnalytics, 800);
-  } else {
-    window.addEventListener('load', function () {
-      if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
-      else setTimeout(loadAnalytics, 800);
-    }, { once: true });
+  function scheduleAnalytics() {
+    if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, { timeout: 3000 });
+    else setTimeout(loadAnalytics, 1600);
   }
+  if (document.readyState === 'complete') scheduleAnalytics();
+  else window.addEventListener('load', scheduleAnalytics, { once: true });
 })();

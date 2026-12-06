@@ -30,3 +30,7 @@ ErrorDocument 404 /404.html
 <FilesMatch "^sw\.js$">
   Header set Cache-Control "no-cache"
 </FilesMatch>
+
+<FilesMatch "^catalog-seed\.json$">
+  Header set Cache-Control "public, max-age=60, stale-while-revalidate=600"
+</FilesMatch>

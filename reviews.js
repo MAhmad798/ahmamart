@@ -17,7 +17,13 @@
 
   var PER_PAGE = 5;
 
-  function db() { try { return (typeof sb !== 'undefined') ? sb : null; } catch (e) { return null; } }
+  function db() { try { return (typeof sb !== 'undefined' && sb) ? sb : null; } catch (e) { return null; } }
+  function waitDb() {
+    var cur = db();
+    if (cur) return Promise.resolve(cur);
+    if (typeof ensureSb === 'function') return ensureSb().catch(function () { return null; });
+    return Promise.resolve(null);
+  }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fmtDate(s) { try { return new Date(s).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } }
   function one(n) { return (Math.round(Number(n) * 10) / 10).toFixed(1); }
@@ -36,25 +42,46 @@
   var sumMap = null, sumPromise = null;       /* product_id -> {avg, count}; null = not loaded; false = feature not installed */
   function loadSummaries() {
     if (sumPromise) return sumPromise;
-    var c = db();
-    if (!c) return Promise.resolve(false);
-    sumPromise = Promise.resolve(c.from('product_rating_summary').select('product_id,avg_rating,review_count')).then(function (r) {
-      if (r.error) { sumMap = false; return false; }
-      var m = {};
-      (r.data || []).forEach(function (x) { m[x.product_id] = { avg: Number(x.avg_rating), count: Number(x.review_count) }; });
-      sumMap = m; return m;
-    }, function () { sumMap = false; return false; });
+    if (window.__ahmaFastRatings) {
+      sumMap = window.__ahmaFastRatings;
+      sumPromise = Promise.resolve(sumMap);
+      return sumPromise;
+    }
+    if (window.__ahmaFast) {
+      sumPromise = window.__ahmaFast.then(function (fast) {
+        if (fast && fast.ratings) {
+          sumMap = fast.ratings;
+          return sumMap;
+        }
+        return fetchSummariesDirect();
+      });
+      return sumPromise;
+    }
+    sumPromise = fetchSummariesDirect();
     return sumPromise;
+  }
+
+  function fetchSummariesDirect() {
+    return waitDb().then(function (c) {
+      if (!c) return false;
+      return Promise.resolve(c.from('product_rating_summary').select('product_id,avg_rating,review_count')).then(function (r) {
+        if (r.error) { sumMap = false; return false; }
+        var m = {};
+        (r.data || []).forEach(function (x) { m[x.product_id] = { avg: Number(x.avg_rating), count: Number(x.review_count) }; });
+        sumMap = m; return m;
+      }, function () { sumMap = false; return false; });
+    });
   }
 
   var rowsCache = {};
   function loadRows(pid) {
     if (rowsCache[pid]) return rowsCache[pid];
-    var c = db();
-    if (!c) return Promise.resolve(null);
-    rowsCache[pid] = Promise.resolve(c.from('product_reviews').select('id,rating,title,body,reviewer_name,created_at')
-      .eq('product_id', pid).eq('status', 'approved').order('created_at', { ascending: false }).limit(200))
-      .then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; });
+    rowsCache[pid] = waitDb().then(function (c) {
+      if (!c) return null;
+      return Promise.resolve(c.from('product_reviews').select('id,rating,title,body,reviewer_name,created_at')
+        .eq('product_id', pid).eq('status', 'approved').order('created_at', { ascending: false }).limit(200))
+        .then(function (r) { return r.error ? null : (r.data || []); }, function () { return null; });
+    });
     return rowsCache[pid];
   }
 
