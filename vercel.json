@@ -48,12 +48,21 @@
       ]
     },
     {
-      "source": "/(admin|login|invoice|returns|404)\\.html",
+      "source": "/(admin|invoice|404)\\.html",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
         },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, private"
+        }
+      ]
+    },
+    {
+      "source": "/(login|returns)\\.html",
+      "headers": [
         {
           "key": "Cache-Control",
           "value": "no-store, no-cache, must-revalidate, private"

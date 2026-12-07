@@ -36,8 +36,11 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://wfdedrzkqtndnqulvpos.supabase.co wss://wfdedrzkqtndnqulvpos.supabase.co https://cdn.jsdelivr.net https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://*.doubleclick.net https://www.facebook.com https://connect.facebook.net; frame-src https://challenges.cloudflare.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.apps.net.pk; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
 
-  <FilesMatch "^(admin|login|invoice|returns|404)\.html$">
+  <FilesMatch "^(admin|invoice|404)\.html$">
     Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
+  </FilesMatch>
+  <FilesMatch "^(login|returns)\.html$">
     Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
   </FilesMatch>
 </IfModule>

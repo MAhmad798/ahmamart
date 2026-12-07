@@ -36,9 +36,9 @@
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
-<link rel="preload" as="style" href="style.css?v=20261207a">
+<link rel="preload" as="style" href="style.css?v=20261207b">
 <link rel="preload" as="image" href="logo-wordmark.webp">
-<link rel="stylesheet" href="style.css?v=20261207a">
+<link rel="stylesheet" href="style.css?v=20261207b">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -70,9 +70,9 @@
 }
 </script>
 
-<script src="config.js?v=20261207a"></script>
-<script defer src="core.js?v=20261207a"></script>
-<script defer src="theme.js?v=20261207a"></script>
+<script src="config.js?v=20261207b"></script>
+<script defer src="core.js?v=20261207b"></script>
+<script defer src="theme.js?v=20261207b"></script>
 </head>
 
 <body class="inpage" data-page="info" data-info="shipping">
@@ -230,9 +230,9 @@
     <div class="steps" id="coSteps"><span class="on">1 Details</span><span>2 Payment</span><span>3 Receipt</span></div>
     <div id="checkoutMsg"></div>
     <form id="checkoutForm">
-      <div class="field"><label>Full name</label><input required name="name"></div>
-      <div class="field"><label>Phone number</label><input required name="phone" type="tel" autocomplete="tel" placeholder="03XXXXXXXXX"></div>
-      <div class="field"><label>Email address</label><input required name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="coName">Full name</label><input id="coName" required name="name" autocomplete="name"></div>
+      <div class="field"><label for="coPhone">Phone number</label><input id="coPhone" required name="phone" type="tel" autocomplete="tel" placeholder="03XXXXXXXXX"></div>
+      <div class="field"><label for="coEmail">Email address</label><input id="coEmail" required name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div class="field"><label id="cntLbl">Country <span class="req">*</span></label>
         <button type="button" class="addr-pick" id="cntPick" aria-haspopup="dialog" aria-labelledby="cntLbl cntTxt"><span id="cntTxt">Pakistan</span><i aria-hidden="true">›</i></button></div>
       <div class="field" id="addrPkField"><label id="addrPickLbl">Province / City / Area <span class="req">*</span></label>
@@ -244,7 +244,7 @@
         <p class="pi-n intl-note">Delivery outside Pakistan: we will contact you on WhatsApp to confirm the shipping charges and delivery time before dispatch. Payment is in advance only.</p>
       </div>
       <input type="hidden" name="city" id="addrCity">
-      <div class="field"><label>Home address <span class="req">*</span></label><textarea required name="address" placeholder="House no. / building / street / landmark"></textarea></div>
+      <div class="field"><label for="coAddress">Home address <span class="req">*</span></label><textarea id="coAddress" required name="address" placeholder="House no. / building / street / landmark"></textarea></div>
       <button class="btn" type="submit">Continue to payment ›</button>
     </form>
     <div id="payStep" class="pay2" style="display:none">
@@ -262,8 +262,8 @@
           <div class="ps-amount"><span>Amount to pay</span><b id="psAmt"></b><button type="button" class="copy" id="psCopyAmt">Copy</button></div>
           <ol class="ps-steps"><li>Send the amount to the account below.</li><li>Enter the transaction ID (TID) from your payment SMS or app.</li><li>Attach your payment screenshot, then tap “I have paid” — your order is placed and your receipt is created.</li></ol>
           <div id="psAccounts"></div>
-          <select id="psMethod" hidden aria-hidden="true" tabindex="-1"></select>
-          <div class="field"><label>Transaction ID (TID)</label><input id="psTid" placeholder="e.g. 1234567890" autocomplete="off" inputmode="text"></div>
+          <select id="psMethod" hidden aria-hidden="true" aria-label="Payment method" tabindex="-1"></select>
+          <div class="field"><label for="psTid">Transaction ID (TID)</label><input id="psTid" placeholder="e.g. 1234567890" autocomplete="off" inputmode="text"></div>
           <div class="field"><label>Payment screenshot <span style="color:var(--ae)">*</span></label>
             <label class="shot" id="psShotBox"><input type="file" id="psShot" accept="image/jpeg,image/png,image/webp,image/gif" hidden><img id="psShotPrev" alt="Screenshot preview" style="display:none"><span id="psShotTxt">📎 Tap to attach your payment screenshot</span></label></div>
           <p class="pi-n">You can also send your payment screenshot on WhatsApp after the order.</p>
@@ -344,8 +344,8 @@
     <h3 style="margin-bottom:16px">Track your order</h3>
     <div id="trackMsg"></div>
     <form id="trackForm">
-      <div class="field"><label>Order code</label><input required name="code" placeholder="AHM-XXXXX"></div>
-      <div class="field"><label>Phone number</label><input required name="phone"></div>
+      <div class="field"><label for="trkCode">Order code</label><input id="trkCode" required name="code" placeholder="AHM-XXXXX"></div>
+      <div class="field"><label for="trkPhone">Phone number</label><input id="trkPhone" required name="phone" type="tel" autocomplete="tel"></div>
       <button class="btn" type="submit">Track order</button>
     </form>
     <div id="trackResult" style="margin-top:14px"></div>
@@ -360,7 +360,7 @@
     <p style="color:var(--ink-soft);font-size:.85rem;margin-bottom:14px">Enter your phone number — all orders placed with that number will appear here.</p>
     <div id="myOrdersMsg"></div>
     <form id="myOrdersForm" style="display:flex;gap:8px;margin-bottom:14px">
-      <input required name="phone" id="myOrdersPhone" placeholder="03XXXXXXXXX" style="flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
+      <input required name="phone" id="myOrdersPhone" aria-label="Phone number" type="tel" autocomplete="tel" placeholder="03XXXXXXXXX" style="flex:1;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
       <button class="btn" type="submit" style="width:auto;padding:0 16px">Show</button>
     </form>
     <div id="myOrdersList"></div>
@@ -369,9 +369,9 @@
 
 
 
-<script defer src="app.js?v=20261207a"></script>
-<script defer src="reviews.js?v=20261207a"></script>
-<script defer src="a11y.js?v=20261207a"></script>
+<script defer src="app.js?v=20261207b"></script>
+<script defer src="reviews.js?v=20261207b"></script>
+<script defer src="a11y.js?v=20261207b"></script>
 <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
 
 <!-- WhatsApp Button -->

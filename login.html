@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Log in or create account | AhmaMart</title>
 <meta name="description" content="Log in or create an optional AhmaMart account. You can also continue as a guest.">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://ahmamart.com/login.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#ff4747">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
-<script src="config.js?v=20261207a"></script>
-<script defer src="core.js?v=20261207a"></script>
+<script src="config.js?v=20261207b"></script>
+<script defer src="core.js?v=20261207b"></script>
 <style>
 :root{--ae:#ff4747;--ae2:#ff6a00;--grad:linear-gradient(90deg,#ff4747,#ff6a00);--ink:#14141a;--soft:#6b6b78;--line:#e6e6ee;--bg:#f4f4f8;--ok:#14a05f;--err:#d93025;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
@@ -177,7 +178,7 @@ button{font-family:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.slide:first-child{opacity:1;transform:none}}
 noscript{display:block;padding:20px;text-align:center}
 </style>
-<script src="theme.js?v=20261207a" defer></script>
+<script src="theme.js?v=20261207b" defer></script>
 <style id="theme-dark">
 /* dark / light theme (theme.js sets data-theme on <html>) */
 .theme-fab{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#14141a;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
@@ -338,7 +339,7 @@ noscript{display:block;padding:20px;text-align:center}
       <div class="alert" id="alert" role="alert" aria-live="assertive"><svg><use href="#i-alert"/></svg><span id="alertTxt"></span></div>
 
       <!-- Sign in -->
-      <form class="view" id="v-signin" data-view="signin" novalidate hidden>
+      <form method="post" class="view" id="v-signin" data-view="signin" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-mail"/></svg><input type="email" id="si-email" placeholder=" " autocomplete="email" required><span class="lbl">Email address</span></label>
         <label class="fld" style="--i:1"><svg class="ico"><use href="#i-lock"/></svg><input type="password" id="si-pass" placeholder=" " autocomplete="current-password" required><span class="lbl">Password</span>
           <button class="eye" type="button" aria-label="Show password"><svg class="show"><use href="#i-eye"/></svg><svg class="off"><use href="#i-eyeoff"/></svg></button></label>
@@ -347,7 +348,7 @@ noscript{display:block;padding:20px;text-align:center}
       </form>
 
       <!-- Create account -->
-      <form class="view" id="v-signup" data-view="signup" novalidate hidden>
+      <form method="post" class="view" id="v-signup" data-view="signup" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-user"/></svg><input type="text" id="su-name" placeholder=" " autocomplete="name" required><span class="lbl">Full name</span></label>
         <label class="fld" style="--i:1"><svg class="ico"><use href="#i-mail"/></svg><input type="email" id="su-email" placeholder=" " autocomplete="email" required><span class="lbl">Email address</span></label>
         <label class="fld" style="--i:2"><svg class="ico"><use href="#i-phone"/></svg><input type="tel" id="su-phone" placeholder=" " autocomplete="tel" inputmode="tel"><span class="lbl">Phone (03XXXXXXXXX)</span><span class="opt">Optional</span></label>
@@ -360,14 +361,14 @@ noscript{display:block;padding:20px;text-align:center}
       </form>
 
       <!-- Forgot -->
-      <form class="view" id="v-forgot" data-view="forgot" novalidate hidden>
+      <form method="post" class="view" id="v-forgot" data-view="forgot" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-mail"/></svg><input type="email" id="fg-email" placeholder=" " autocomplete="email" required><span class="lbl">Email address</span></label>
         <button class="btn" style="--i:1" type="submit"><span class="txt">Send reset link</span><svg><use href="#i-arrow"/></svg><span class="spin"></span></button>
         <div class="alt" style="--i:2;margin-top:14px;text-align:center"><button type="button" class="lnk" data-go="signin">← Back to sign in</button></div>
       </form>
 
       <!-- New password (after clicking the email link) -->
-      <form class="view" id="v-recovery" data-view="recovery" novalidate hidden>
+      <form method="post" class="view" id="v-recovery" data-view="recovery" novalidate hidden>
         <label class="fld" style="--i:0"><svg class="ico"><use href="#i-lock"/></svg><input type="password" id="rc-pass" placeholder=" " autocomplete="new-password" required><span class="lbl">New password</span>
           <button class="eye" type="button" aria-label="Show password"><svg class="show"><use href="#i-eye"/></svg><svg class="off"><use href="#i-eyeoff"/></svg></button></label>
         <p class="hint" style="--i:1">Use at least 8 characters.</p>
@@ -416,8 +417,8 @@ noscript{display:block;padding:20px;text-align:center}
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
-<script defer src="login.js?v=20261207a"></script>
-<script defer src="reviews.js?v=20261207a"></script>
-<script defer src="a11y.js?v=20261207a"></script>
+<script defer src="login.js?v=20261207b"></script>
+<script defer src="reviews.js?v=20261207b"></script>
+<script defer src="a11y.js?v=20261207b"></script>
 </body>
 </html>

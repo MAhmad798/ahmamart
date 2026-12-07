@@ -32,9 +32,9 @@
 <meta name="twitter:image" content="https://ahmamart.com/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Sell on AhmaMart Pakistan","url":"https://ahmamart.com/sell.html","description":"Open your own online brand store on AhmaMart Pakistan. Apply free, upload your catalog, manage JazzCash or EasyPaisa payouts, and reach shoppers nationwide."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ahmamart.com/"},{"@type":"ListItem","position":2,"name":"Sell on AhmaMart","item":"https://ahmamart.com/sell.html"}]}]}</script>
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
-<script src="config.js?v=20261207a"></script>
-<script defer src="core.js?v=20261207a"></script>
-<script defer src="theme.js?v=20261207a"></script>
+<script src="config.js?v=20261207b"></script>
+<script defer src="core.js?v=20261207b"></script>
+<script defer src="theme.js?v=20261207b"></script>
 <style>
 :root{--ink:#14141a;--soft:#6b6b78;--line:#e6e6ee;--bg:#f4f4f8;--card:#fff;--ae:#ff4747;--ae2:#ff6a00;--ok:#14a05f;--err:#d93025}
 :root[data-theme=dark]{--ink:#f3f3f6;--soft:#a3a3b0;--line:#2a2a33;--bg:#0b0b10;--card:#15151b}
@@ -163,7 +163,7 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
   </div>
 
   <section class="card" id="paneApply" role="tabpanel" aria-labelledby="tabApply">
-    <form id="applyForm" novalidate>
+    <form method="post" id="applyForm" novalidate>
       <div class="row">
         <label>Your name<input name="name" type="text" maxlength="80" autocomplete="name" required></label>
         <label>Phone / WhatsApp<input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="03XX XXXXXXX" required></label>
@@ -187,7 +187,7 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
     <div class="step"><i>1</i><div>When AhmaMart approves your application you receive a <b>one-time code</b> (WhatsApp or email).</div></div>
     <div class="step"><i>2</i><div>Create your login below with the <b>same email</b> you applied with, confirm the email link we send, then come back to this page.</div></div>
     <div class="step"><i>3</i><div>Enter the code. Then open <a href="admin.html"><b>admin.html</b></a> and log in: the first time you link <b>your own</b> authenticator app by scanning your own QR code.</div></div>
-    <form id="claimForm" novalidate style="margin-top:14px">
+    <form method="post" id="claimForm" novalidate style="margin-top:14px">
       <div class="row">
         <label>Email<input name="email" type="email" maxlength="120" autocomplete="email" required></label>
         <label>Password<input name="password" type="password" minlength="8" maxlength="72" autocomplete="current-password" required><small>At least 8 characters.</small></label>
@@ -204,6 +204,6 @@ small{display:block;font-weight:400;color:var(--soft);margin-top:3px}
   </section>
 </main>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
-<script defer src="sell.js?v=20261207a"></script>
+<script defer src="sell.js?v=20261207b"></script>
 </body>
 </html>

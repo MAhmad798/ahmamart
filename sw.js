@@ -1,7 +1,7 @@
 /* AhmaMart service worker (v6) — excludes sensitive/authenticated routes, signed URLs, and private responses */
 const CACHE = 'ahma-static-v6';
 const IMG_CACHE = 'ahma-img-v1';
-const VER = '20261207a';
+const VER = '20261207b';
 const SHELL = [
   'style.css?v=' + VER,
   'config.js?v=' + VER,
