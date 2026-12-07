@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ahmamart.com/</loc><lastmod>2026-12-04</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://ahmamart.com/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ahmamart.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ahmamart.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ahmamart.com/shipping-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://ahmamart.com/refund-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://ahmamart.com/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://ahmamart.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
-  <url><loc>https://ahmamart.com/sell.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ahmamart.com/returns.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://ahmamart.com/</loc><lastmod>2026-12-07</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=3</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=6</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=7</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=8</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=9</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=10</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=12</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=13</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=14</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=15</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/category.html?id=16</loc><lastmod>2026-12-07</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahmamart.com/about.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ahmamart.com/faq.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ahmamart.com/contact.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ahmamart.com/sell.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ahmamart.com/shipping-policy.html</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://ahmamart.com/refund-policy.html</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://ahmamart.com/privacy-policy.html</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ahmamart.com/terms.html</loc><lastmod>2026-12-07</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -1,7 +1,7 @@
-/* AhmaMart service worker (v5) — instant repeat visits, SWR catalog, and cached product images */
-const CACHE = 'ahma-static-v5';
+/* AhmaMart service worker (v6) — excludes sensitive/authenticated routes, signed URLs, and private responses */
+const CACHE = 'ahma-static-v6';
 const IMG_CACHE = 'ahma-img-v1';
-const VER = '20261206a';
+const VER = '20261207a';
 const SHELL = [
   'style.css?v=' + VER,
   'config.js?v=' + VER,
@@ -14,8 +14,15 @@ const SHELL = [
   'catalog-seed.json',
   '404.html'
 ];
-const STATIC = /\.(?:css|js|png|webp|jpe?g|svg|ico|woff2?|json)$/i;
+const STATIC = /\.(?:css|js|png|webp|jpe?g|ico|woff2?|json)$/i;
 const SUPA_IMG = /^https:\/\/wfdedrzkqtndnqulvpos\.supabase\.co\/storage\/v1\/object\/public\//i;
+const SENSITIVE_RE = /^\/(?:admin|login|invoice|returns|sell|404)\.html$/i;
+
+function isPrivateResponse(res) {
+  if (!res || !res.ok || res.status !== 200) return true;
+  const cc = (res.headers.get('cache-control') || '').toLowerCase();
+  return cc.includes('no-store') || cc.includes('private');
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -45,14 +52,14 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  if (SUPA_IMG.test(req.url)) {
+  if (SUPA_IMG.test(req.url) && !url.searchParams.has('token')) {
     event.respondWith((async () => {
       const cache = await caches.open(IMG_CACHE);
       const hit = await cache.match(req);
       if (hit) return hit;
       try {
         const res = await fetch(req);
-        if (res && res.ok) cache.put(req, res.clone());
+        if (!isPrivateResponse(res)) cache.put(req, res.clone());
         return res;
       } catch (e) {
         return Response.error();
@@ -62,6 +69,8 @@ self.addEventListener('fetch', event => {
   }
 
   if (url.origin !== self.location.origin) return;
+  if (SENSITIVE_RE.test(url.pathname)) return;
+  if (url.pathname.startsWith('/api/') && url.pathname !== '/api/fast-catalog') return;
 
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
@@ -69,7 +78,7 @@ self.addEventListener('fetch', event => {
       const cached = await cache.match(req);
       const preload = event.preloadResponse ? event.preloadResponse.catch(() => null) : Promise.resolve(null);
       const net = preload.then(p => p || fetch(req)).then(res => {
-        if (res && res.ok) cache.put(req, res.clone());
+        if (!isPrivateResponse(res)) cache.put(req, res.clone());
         return res;
       });
       if (cached) {
@@ -85,12 +94,12 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.pathname.endsWith('/api/fast-catalog') || url.pathname === '/api/fast-catalog') {
+  if (url.pathname === '/api/fast-catalog') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       const hit = await cache.match(req);
       const refresh = fetch(req).then(res => {
-        if (res && res.ok) cache.put(req, res.clone());
+        if (!isPrivateResponse(res)) cache.put(req, res.clone());
         return res;
       });
       if (hit) {
@@ -107,7 +116,7 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req);
     const refresh = fetch(req).then(res => {
-      if (res && res.ok) cache.put(req, res.clone());
+      if (!isPrivateResponse(res)) cache.put(req, res.clone());
       return res;
     });
     if (hit) {

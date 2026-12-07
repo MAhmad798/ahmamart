@@ -1,4 +1,4 @@
-/* AhmaMart shared UI utilities: accessible dialogs, toasts, wishlist store, safe URL opener, storage migration, and SW registration */
+/* AhmaMart shared UI utilities: XSS/URL sanitization, magic-byte upload checks, accessible dialogs, toasts, wishlist store */
 (function () {
   'use strict';
   if (window.AHMA) return;
@@ -19,13 +19,60 @@
     });
   }
 
+  function safeSlug(v, fb) {
+    var s = String(v == null ? '' : v).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    return s || (fb || 'unknown');
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
   function safeUrl(u, allowMailTel) {
     var s = String(u == null ? '' : u).trim();
     if (!s) return '';
-    if (/^(?:\/|\.\/|\.\.\/|#|[a-z0-9._-]+\.(?:html|png|jpe?g|webp|svg|css|js)(?:[?#].*)?$)/i.test(s)) return s;
-    if (/^https?:\/\//i.test(s) || /^blob:/i.test(s) || /^data:image\/(?:png|jpeg|jpg|webp|gif|svg\+xml);/i.test(s)) return s;
-    if (allowMailTel && (/^mailto:/i.test(s) || /^tel:/i.test(s))) return s;
+    if (/[\u0000-\u001F\u007F]/.test(s)) return '';
+    if (/^(?:javascript|vbscript|file):/i.test(s)) return '';
+    if (/^data:image\/svg\+xml/i.test(s)) return '';
+    if (/^(?:\/(?!\/)|\.\/|\.\.\/|#|[\w.-]+\.(?:html|png|jpe?g|webp|gif|css|ico|json|xml|txt)(?:[?#][^\s"<>]*)?$)/i.test(s)) return s;
+    if (/^https?:\/\//i.test(s)) {
+      try {
+        var parsed = new URL(s);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+      } catch (e) {
+        return '';
+      }
+    }
+    if (/^blob:/i.test(s)) return s;
+    if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+    if (allowMailTel && (/^mailto:[^\s<>"]+$/i.test(s) || /^tel:[+0-9()\-\s]+$/i.test(s))) return s;
     return '';
+  }
+
+  function detectImageMime(bytes) {
+    if (!bytes || bytes.length < 12) return null;
+    if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'image/jpeg';
+    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+        bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a) return 'image/png';
+    if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38 &&
+        (bytes[4] === 0x37 || bytes[4] === 0x39) && bytes[5] === 0x61) return 'image/gif';
+    if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+        bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) return 'image/webp';
+    return null;
+  }
+
+  function isValidImageFile(file) {
+    if (!file || typeof file.slice !== 'function') return Promise.resolve(false);
+    if (!/^image\/(?:jpeg|jpg|png|webp|gif)$/i.test(file.type || '')) return Promise.resolve(false);
+    try {
+      return file.slice(0, 16).arrayBuffer().then(function (buf) {
+        return !!detectImageMime(new Uint8Array(buf));
+      }, function () { return false; });
+    } catch (e) {
+      return Promise.resolve(false);
+    }
   }
 
   function lsGet(key, fallback) {
@@ -95,7 +142,7 @@
     setTimeout(function () { if (el.parentNode) el.remove(); }, kind === 'err' ? 5200 : 3400);
   }
 
-  /* ---------- Accessible Confirm & Prompt Dialogs (replaces native confirm / prompt / alert) ---------- */
+  /* ---------- Accessible Confirm & Prompt Dialogs ---------- */
   function createModalDialog(opts) {
     return new Promise(function (resolve) {
       var prev = document.activeElement;
@@ -203,7 +250,10 @@
 
   function openSafeUrl(url) {
     var clean = safeUrl(url, false);
-    if (!clean) { toast('Blocked unsafe URL', 'err'); return false; }
+    if (!clean || /^(?:data:|blob:)/i.test(clean)) {
+      toast('Blocked unsafe URL', 'err');
+      return false;
+    }
     var a = document.createElement('a');
     a.href = clean;
     a.target = '_blank';
@@ -221,7 +271,16 @@
     try {
       var raw = lsGet(WISH_KEY, '[]');
       var arr = JSON.parse(raw || '[]');
-      return Array.isArray(arr) ? arr.filter(function (x) { return x && x.id != null; }) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (x) { return x && x.id != null; }).map(function (x) {
+        return {
+          id: x.id,
+          name: String(x.name || 'Product'),
+          price: Math.max(0, Number(x.price || 0)),
+          image_url: safeUrl(x.image_url, false),
+          stock: Number(x.stock == null ? 1 : x.stock)
+        };
+      });
     } catch (e) { return []; }
   }
   function saveWish(arr) {
@@ -381,7 +440,11 @@
 
   window.AHMA = {
     esc: esc,
+    safeSlug: safeSlug,
+    csvCell: csvCell,
     safeUrl: safeUrl,
+    detectImageMime: detectImageMime,
+    isValidImageFile: isValidImageFile,
     openSafeUrl: openSafeUrl,
     lsGet: lsGet,
     lsSet: lsSet,

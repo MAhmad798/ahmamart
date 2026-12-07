@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Log in or create account | AhmaMart</title>
 <meta name="description" content="Log in or create an optional AhmaMart account. You can also continue as a guest.">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ff4747">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
-<script src="config.js?v=20261206a"></script>
-<script defer src="core.js?v=20261206a"></script>
+<script src="config.js?v=20261207a"></script>
+<script defer src="core.js?v=20261207a"></script>
 <style>
 :root{--ae:#ff4747;--ae2:#ff6a00;--grad:linear-gradient(90deg,#ff4747,#ff6a00);--ink:#14141a;--soft:#6b6b78;--line:#e6e6ee;--bg:#f4f4f8;--ok:#14a05f;--err:#d93025;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
@@ -177,7 +177,7 @@ button{font-family:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.slide:first-child{opacity:1;transform:none}}
 noscript{display:block;padding:20px;text-align:center}
 </style>
-<script src="theme.js?v=20261206a" defer></script>
+<script src="theme.js?v=20261207a" defer></script>
 <style id="theme-dark">
 /* dark / light theme (theme.js sets data-theme on <html>) */
 .theme-fab{position:fixed;top:14px;right:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#14141a;font-size:18px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14)}
@@ -244,17 +244,17 @@ noscript{display:block;padding:20px;text-align:center}
 <div class="mob-nav-ov" id="mobNavOverlay" hidden></div>
 <aside class="mob-drawer" id="mobNavDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
   <div class="mob-d-head">
-    <a class="brand" href="index.html" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="84" height="48"></a>
+    <a class="brand" href="./" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="84" height="48"></a>
     <button type="button" class="mob-d-close" id="mobNavClose" aria-label="Close navigation menu">&times;</button>
   </div>
   <div class="mob-d-body">
     <div>
       <p class="mob-sec-title">Shop &amp; Browse</p>
       <div class="mob-nav-list">
-        <a class="mob-nav-item" href="index.html"><span>🏠 Home</span><span>›</span></a>
-        <a class="mob-nav-item" href="index.html#clearanceProducts"><span>⚡ Super Deals</span><span>›</span></a>
-        <a class="mob-nav-item" href="index.html#featuredProducts"><span>✨ Just for You</span><span>›</span></a>
-        <a class="mob-nav-item" href="index.html#allProducts"><span>🛍️ All Products</span><span>›</span></a>
+        <a class="mob-nav-item" href="./"><span>🏠 Home</span><span>›</span></a>
+        <a class="mob-nav-item" href="./#clearanceProducts"><span>⚡ Super Deals</span><span>›</span></a>
+        <a class="mob-nav-item" href="./#featuredProducts"><span>✨ Just for You</span><span>›</span></a>
+        <a class="mob-nav-item" href="./#allProducts"><span>🛍️ All Products</span><span>›</span></a>
         <a class="mob-nav-item" href="sell.html"><span>🏪 Sell on AhmaMart</span><span>›</span></a>
       </div>
     </div>
@@ -262,8 +262,8 @@ noscript{display:block;padding:20px;text-align:center}
       <p class="mob-sec-title">Orders &amp; Account</p>
       <div class="mob-nav-list">
         
-        <a class="mob-nav-item" href="returns.html"><span>↩️ Return Request</span><span>›</span></a>
-        <a class="mob-nav-item" href="login.html"><span>👤 Sign in / Account</span><span>›</span></a>
+        <a class="mob-nav-item" href="returns.html" rel="nofollow"><span>↩️ Return Request</span><span>›</span></a>
+        <a class="mob-nav-item" href="login.html" rel="nofollow"><span>👤 Sign in / Account</span><span>›</span></a>
       </div>
     </div>
     <div>
@@ -297,10 +297,10 @@ noscript{display:block;padding:20px;text-align:center}
     <div class="auth-top">
       <div style="display:flex;align-items:center;gap:10px">
         <button class="auth-burger" id="mobNavBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNavDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-        <a class="logo" href="index.html" aria-label="AhmaMart home"><span class="mark"><svg><use href="#i-bag"/></svg></span><span>Ahma<b>Mart</b></span></a>
+        <a class="logo" href="./" aria-label="AhmaMart home"><span class="mark"><svg><use href="#i-bag"/></svg></span><span>Ahma<b>Mart</b></span></a>
       </div>
       <nav class="auth-links" aria-label="Quick links">
-        <a href="index.html">Shop</a>
+        <a href="./">Shop</a>
         <a href="faq.html">FAQ</a>
         <a href="contact.html">Support</a>
         <a href="sell.html">Sell</a>
@@ -325,7 +325,7 @@ noscript{display:block;padding:20px;text-align:center}
   <main class="panel">
     <div class="card" id="card">
       <div class="topline">
-        <a class="back" id="backLink" href="index.html"><svg><use href="#i-back"/></svg>Back to store</a>
+        <a class="back" id="backLink" href="./"><svg><use href="#i-back"/></svg>Back to store</a>
         <span class="secure"><svg><use href="#i-shield"/></svg>Secure sign-in</span>
       </div>
 
@@ -380,7 +380,7 @@ noscript{display:block;padding:20px;text-align:center}
         <h1>Check your email</h1>
         <p id="confirmTxt">We sent you a link. Open it to continue.</p>
         <div class="stack">
-          <button class="btn ghost" type="button" id="resendBtn"><span class="txt">Resend email</span><span class="spin" class="spin ghost-spin"></span></button>
+          <button class="btn ghost" type="button" id="resendBtn"><span class="txt">Resend email</span><span class="spin ghost-spin"></span></button>
           <button class="lnk" type="button" data-go="signin">← Back to sign in</button>
         </div>
       </div>
@@ -391,7 +391,7 @@ noscript{display:block;padding:20px;text-align:center}
         <h1 id="okTitle">You're in!</h1>
         <p id="okTxt">Taking you back to the store…</p>
         <div class="bar"><i id="okBar"></i></div>
-        <div style="margin-top:16px"><a class="lnk" id="okNow" href="index.html">Continue now →</a></div>
+        <div style="margin-top:16px"><a class="lnk" id="okNow" href="./">Continue now →</a></div>
       </div>
 
       <!-- Already signed in -->
@@ -400,24 +400,24 @@ noscript{display:block;padding:20px;text-align:center}
         <h1 id="siName">Welcome back</h1>
         <p id="siMail"></p>
         <div class="stack">
-          <a class="btn" id="siContinue" href="index.html"><span class="txt">Continue shopping</span><svg><use href="#i-arrow"/></svg></a>
-          <button class="btn ghost" type="button" id="siLogout"><span class="txt">Log out</span><span class="spin" class="spin ghost-spin"></span></button>
+          <a class="btn" id="siContinue" href="./"><span class="txt">Continue shopping</span><svg><use href="#i-arrow"/></svg></a>
+          <button class="btn ghost" type="button" id="siLogout"><span class="txt">Log out</span><span class="spin ghost-spin"></span></button>
         </div>
       </div>
 
       <!-- Guest option (always visible on sign in / sign up) -->
       <div id="guestBox" hidden>
         <div class="or"><span>or</span></div>
-        <a class="btn ghost" id="guestBtn" href="index.html"><span class="txt">Continue as guest</span><svg><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" id="guestBtn" href="./"><span class="txt">Continue as guest</span><svg><use href="#i-arrow"/></svg></a>
         <p class="fine">No account needed — you can browse and place orders as a guest anytime.</p>
       </div>
     </div>
   </main>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script defer src="login.js?v=20261206a"></script>
-<script defer src="reviews.js?v=20261206a"></script>
-<script defer src="a11y.js?v=20261206a"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+<script defer src="login.js?v=20261207a"></script>
+<script defer src="reviews.js?v=20261207a"></script>
+<script defer src="a11y.js?v=20261207a"></script>
 </body>
 </html>

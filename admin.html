@@ -12,22 +12,22 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://wfdedrzkqtndnqulvpos.supabase.co" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="style" href="style.css?v=20261206a">
+<link rel="preload" as="style" href="style.css?v=20261207a">
 <link rel="preload" as="image" href="logo-wordmark.webp">
-<link rel="stylesheet" href="style.css?v=20261206a">
-<script src="config.js?v=20261206a"></script>
-<script defer src="core.js?v=20261206a"></script>
-<script defer src="theme.js?v=20261206a"></script>
+<link rel="stylesheet" href="style.css?v=20261207a">
+<script src="config.js?v=20261207a"></script>
+<script defer src="core.js?v=20261207a"></script>
+<script defer src="theme.js?v=20261207a"></script>
 </head>
 <body data-page="admin">
 
 <header class="hdr hx">
   <div class="hx-main">
     <button class="mob-nav-btn" id="mobNavBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobNavDrawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-    <a class="brand" href="index.html" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="95" height="54"></a>
+    <a class="brand" href="./" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="95" height="54"></a>
     <nav class="hx-desk-nav" aria-label="Storefront links">
-      <a href="index.html">View Store</a>
-      <a href="returns.html">Returns</a>
+      <a href="./">View Store</a>
+      <a href="returns.html" rel="nofollow">Returns</a>
       <a href="sell.html">Seller Portal</a>
       <a href="contact.html">Support</a>
     </nav>
@@ -42,17 +42,17 @@
 <div class="mob-nav-ov" id="mobNavOverlay" hidden></div>
 <aside class="mob-drawer" id="mobNavDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden>
   <div class="mob-d-head">
-    <a class="brand" href="index.html" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="84" height="48"></a>
+    <a class="brand" href="./" aria-label="AhmaMart home"><img class="brand-logo" src="logo-wordmark.webp" decoding="async" alt="AhmaMart" width="84" height="48"></a>
     <button type="button" class="mob-d-close" id="mobNavClose" aria-label="Close navigation menu">&times;</button>
   </div>
   <div class="mob-d-body">
     <div>
       <p class="mob-sec-title">Shop &amp; Browse</p>
       <div class="mob-nav-list">
-        <a class="mob-nav-item" href="index.html"><span>🏠 Home</span><span>›</span></a>
-        <a class="mob-nav-item" href="index.html#clearanceProducts"><span>⚡ Super Deals</span><span>›</span></a>
-        <a class="mob-nav-item" href="index.html#featuredProducts"><span>✨ Just for You</span><span>›</span></a>
-        <a class="mob-nav-item" href="index.html#allProducts"><span>🛍️ All Products</span><span>›</span></a>
+        <a class="mob-nav-item" href="./"><span>🏠 Home</span><span>›</span></a>
+        <a class="mob-nav-item" href="./#clearanceProducts"><span>⚡ Super Deals</span><span>›</span></a>
+        <a class="mob-nav-item" href="./#featuredProducts"><span>✨ Just for You</span><span>›</span></a>
+        <a class="mob-nav-item" href="./#allProducts"><span>🛍️ All Products</span><span>›</span></a>
         <a class="mob-nav-item" href="sell.html"><span>🏪 Sell on AhmaMart</span><span>›</span></a>
       </div>
     </div>
@@ -60,8 +60,8 @@
       <p class="mob-sec-title">Orders &amp; Account</p>
       <div class="mob-nav-list">
         
-        <a class="mob-nav-item" href="returns.html"><span>↩️ Return Request</span><span>›</span></a>
-        <a class="mob-nav-item" href="login.html"><span>👤 Sign in / Account</span><span>›</span></a>
+        <a class="mob-nav-item" href="returns.html" rel="nofollow"><span>↩️ Return Request</span><span>›</span></a>
+        <a class="mob-nav-item" href="login.html" rel="nofollow"><span>👤 Sign in / Account</span><span>›</span></a>
       </div>
     </div>
     <div>
@@ -121,7 +121,7 @@
         <form id="catForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;max-width:900px;margin-bottom:16px;align-items:center">
           <input name="name" placeholder="Category name (e.g. Shoes)" required style="min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)">
           <select name="parent_id" id="catParentSelect" title="Parent category" style="min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)"><option value="">— Main category (top level) —</option></select>
-          <label class="cat-upload-label">Choose category picture <input name="image" type="file" accept="image/*" style="display:block;width:100%;font-size:.78rem;margin-top:6px"></label>
+          <label class="cat-upload-label">Choose category picture <input name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" style="display:block;width:100%;font-size:.78rem;margin-top:6px"></label>
           <button class="addp" type="submit">Add category</button>
         </form>
         <p style="font-size:.8rem;color:var(--ink-soft);margin:0 0 14px">Square or landscape images work best. To make a sub-category (e.g. Shoes inside Men), choose the parent in the middle box, or press “+ Sub-category” on a row. Sub-categories can have their own sub-categories too.</p>
@@ -208,7 +208,7 @@
             <button type="button" class="img-remove-btn" id="imgRemoveBtn" title="Remove">✕</button>
           </div>
           <div class="img-upload-area" id="imgUploadArea">
-            <input type="file" id="imgFileInput" accept="image/*">
+            <input type="file" id="imgFileInput" accept="image/jpeg,image/png,image/webp,image/gif">
             <div class="img-upload-icon">🖼️</div>
             <p class="img-upload-hint">Click or drag & drop<br><span style="font-size:.75rem;color:var(--gold)">JPG, PNG, WEBP — resized automatically</span></p>
           </div>
@@ -230,7 +230,7 @@
       <div class="field">
         <label>More photos (optional)</label>
         <div id="extraThumbs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"></div>
-        <input type="file" id="extraFileInput" accept="image/*" multiple style="font-size:.85rem">
+        <input type="file" id="extraFileInput" accept="image/jpeg,image/png,image/webp,image/gif" multiple style="font-size:.85rem">
         <p style="font-size:.75rem;color:var(--ink-soft);margin-top:4px">Add as many photos as you like — they are shown in addition to the cover photo.</p>
       </div>
 
@@ -259,8 +259,8 @@
   </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<script defer src="app.js?v=20261206a"></script>
-<script defer src="a11y.js?v=20261206a"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" integrity="sha384-WNkkpSDVun++lc5olg6hk3UJoG6WIndnfdfLtjOTYBJYWqroRMUETn46wGgXAmM5" crossorigin="anonymous"></script>
+<script defer src="app.js?v=20261207a"></script>
+<script defer src="a11y.js?v=20261207a"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   };
   window.AHMA_CONFIG = CFG;
 
-  /* 1. Pre-paint dark/light theme application (no flash) */
+  /* 1. Pre-paint dark/light theme application */
   var root = document.documentElement;
   var dark = false;
   try {
@@ -69,10 +69,10 @@
     }
   } catch (e) {}
 
-  /* 4. Deferred Analytics after load + idle so first-second storefront stays uncontended */
+  /* 4. Deferred Analytics after load + idle on public pages only */
   function loadAnalytics() {
     try {
-      if (/\/admin\.html$/i.test(location.pathname || '')) return;
+      if (/\/(?:admin|login|invoice|returns)\.html$/i.test(location.pathname || '')) return;
       if (CFG.GA_ID && !window.gtag) {
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };

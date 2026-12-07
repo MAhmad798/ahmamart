@@ -350,8 +350,9 @@
     }).join('');
     var rows = adm.rows.filter(function (r) { return adm.filter === 'all' || r.status === adm.filter; });
     list.innerHTML = rows.length ? rows.map(function (r) {
-      return '<div class="rv-adm-item st-' + esc(r.status) + '">' +
-        '<div class="rv-adm-top"><a href="product.html?id=' + encodeURIComponent(r.product_id) + '" target="_blank" rel="noopener">' + esc(productName(r.product_id)) + '</a>' +
+      var stSlug = window.AHMA ? AHMA.safeSlug(r.status) : String(r.status || '').replace(/[^a-z0-9_-]/gi, '');
+      return '<div class="rv-adm-item st-' + esc(stSlug) + '">' +
+        '<div class="rv-adm-top"><a href="product.html?id=' + encodeURIComponent(r.product_id) + '" target="_blank" rel="noopener noreferrer">' + esc(productName(r.product_id)) + '</a>' +
         stars(r.rating) + '<span class="rv-st">' + esc(r.status) + '</span></div>' +
         (r.title ? '<b>' + esc(r.title) + '</b>' : '') + '<p>' + esc(r.body) + '</p>' +
         '<div class="rv-by">' + esc(r.reviewer_name) + ' · ' + esc(fmtDate(r.created_at)) + '</div>' +
