@@ -1,0 +1,3 @@
+# category.html is generated per category by /api/category (template: category-shell.html).
+# On Vercel the static copy is dropped so the rewrite in vercel.json takes effect; other hosts keep serving it as-is.
+category.html

@@ -11,6 +11,10 @@
     {
       "source": "/sitemap-products.xml",
       "destination": "/api/sitemap-products"
+    },
+    {
+      "source": "/category.html",
+      "destination": "/api/category"
     }
   ],
   "headers": [
@@ -44,6 +48,15 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/category-shell.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },
@@ -123,5 +136,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/category.js": {
+      "includeFiles": "{category-shell.html,catalog-seed.json}"
+    }
+  }
 }
